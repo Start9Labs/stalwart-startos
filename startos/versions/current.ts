@@ -1,98 +1,148 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.2.1:0',
+  version: '1.2.2:0',
   releaseNotes: {
-    en_US: `Updated Stalwart to 1.2.1.
+    en_US: `Updated Stalwart to 1.2.2.
+
+**After updating**
+
+- In the web console, run a spam filter maintenance task that updates the rules, so the new QR code checks are scored
+- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's new authentication setting
+
+**Features**
+
+- Scheduled online backups of the mail store, to a directory or S3-compatible storage
+- The spam filter reads QR codes in images and messages
+- Email signatures with an inline logo fit, and IMAP clients can ask for compressed connections
+- Group mailboxes show up in Outlook, Apple Mail and on ActiveSync devices
 
 **Security**
 
-- An app password or API key can no longer change the account password or remove two-factor authentication
-- A user a mailbox is shared with can no longer change who else it is shared with unless allowed to share it
-- A shared mailbox name can no longer inject responses into another user's IMAP session
-- A crafted signed message can no longer crash the server
+- Accounts that may not send mail can no longer send it through mail filters or the JMAP API
+- App passwords and API keys no longer reach mail, calendars or contacts they lack permission for over Exchange, WebDAV or push
+- Failed logins no longer write the presented credential to the log
 
 **Fixes**
 
-- Thunderbird and Evolution no longer skip newly arrived messages
-- Outlook for iOS and Android can send mail, iOS Mail server search works again, and iOS Calendar can create events again
-- Apple Mail syncs the folder list over Exchange without crashing, and Outlook in cached mode shows the body of messages with large HTML parts
-- Invitation emails show the time zone of times given in UTC or a fixed offset
-- Fixes to Sieve scripts, mail rules and JMAP
+- iPhones no longer block sending after holding many idle connections, and Outlook for Mac can add the account
+- Outlook in cached mode picks up folders, events and contacts changed from other clients without a restart
+- Vacation replies come from the address the mail was sent to
+- Web console: calendars, address books and mailboxes that still hold items can be deleted, and dashboard charts no longer stretch short bursts into hours of activity
 
-[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.1)`,
-    es_ES: `Stalwart actualizado a 1.2.1.
+[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
+    es_ES: `Stalwart actualizado a 1.2.2.
+
+**Después de actualizar**
+
+- En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las nuevas comprobaciones de códigos QR
+- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el nuevo ajuste de autenticación de la ruta de reenvío
+
+**Novedades**
+
+- Copias de seguridad en línea programadas del almacén de correo, en un directorio o en almacenamiento compatible con S3
+- El filtro de spam lee códigos QR en imágenes y mensajes
+- Caben las firmas de correo con un logotipo incrustado, y los clientes IMAP pueden pedir conexiones comprimidas
+- Los buzones de grupo aparecen en Outlook, Apple Mail y en dispositivos ActiveSync
 
 **Seguridad**
 
-- Una contraseña de aplicación o una clave de API ya no puede cambiar la contraseña de la cuenta ni quitar la autenticación de dos factores
-- Un usuario con quien se comparte un buzón ya no puede cambiar con quién más se comparte salvo que tenga permiso para compartirlo
-- El nombre de un buzón compartido ya no puede inyectar respuestas en la sesión IMAP de otro usuario
-- Un mensaje firmado manipulado ya no puede bloquear el servidor
+- Las cuentas sin permiso para enviar correo ya no pueden enviarlo mediante filtros de correo ni la API JMAP
+- Las contraseñas de aplicación y las claves de API ya no acceden a correo, calendarios o contactos para los que no tienen permiso por Exchange, WebDAV o push
+- Los inicios de sesión fallidos ya no escriben en el registro la credencial presentada
 
 **Correcciones**
 
-- Thunderbird y Evolution ya no omiten los mensajes recién llegados
-- Outlook para iOS y Android puede enviar correo, la búsqueda en el servidor de iOS Mail vuelve a funcionar e iOS Calendar vuelve a poder crear eventos
-- Apple Mail sincroniza la lista de carpetas por Exchange sin bloquearse, y Outlook en modo caché muestra el cuerpo de los mensajes con partes HTML grandes
-- Los correos de invitación muestran la zona horaria de las horas dadas en UTC o con un desfase fijo
-- Correcciones en scripts Sieve, reglas de correo y JMAP
+- Los iPhone ya no bloquean el envío tras mantener muchas conexiones inactivas, y Outlook para Mac puede añadir la cuenta
+- Outlook en modo caché recoge sin reiniciar las carpetas, eventos y contactos cambiados desde otros clientes
+- Las respuestas automáticas de vacaciones salen de la dirección a la que se envió el correo
+- Consola web: se pueden eliminar calendarios, libretas de direcciones y buzones que aún contienen elementos, y los gráficos del panel ya no convierten picos breves en horas de actividad
 
-[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.1)`,
-    de_DE: `Stalwart auf 1.2.1 aktualisiert.
+[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
+    de_DE: `Stalwart auf 1.2.2 aktualisiert.
+
+**Nach dem Update**
+
+- Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die neuen QR-Code-Prüfungen bewertet werden
+- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der neuen Authentifizierungseinstellung der Relay-Route erneut ein
+
+**Neuerungen**
+
+- Geplante Online-Backups des Mailspeichers in ein Verzeichnis oder S3-kompatiblen Speicher
+- Der Spamfilter liest QR-Codes in Bildern und Nachrichten
+- E-Mail-Signaturen mit eingebettetem Logo passen hinein, und IMAP-Clients können komprimierte Verbindungen anfordern
+- Gruppenpostfächer erscheinen in Outlook, Apple Mail und auf ActiveSync-Geräten
 
 **Sicherheit**
 
-- Ein App-Passwort oder API-Schlüssel kann das Kontopasswort nicht mehr ändern und die Zwei-Faktor-Authentifizierung nicht mehr entfernen
-- Ein Benutzer, für den ein Postfach freigegeben ist, kann nicht mehr ändern, für wen es noch freigegeben ist, sofern er es nicht freigeben darf
-- Der Name eines freigegebenen Postfachs kann keine Antworten mehr in die IMAP-Sitzung eines anderen Benutzers einschleusen
-- Eine manipulierte signierte Nachricht kann den Server nicht mehr zum Absturz bringen
+- Konten ohne Sendeberechtigung können keine Mails mehr über Mailfilter oder die JMAP-API senden
+- App-Passwörter und API-Schlüssel erreichen über Exchange, WebDAV oder Push keine Mails, Kalender oder Kontakte mehr, für die ihnen die Berechtigung fehlt
+- Fehlgeschlagene Anmeldungen schreiben die verwendeten Zugangsdaten nicht mehr ins Log
 
 **Korrekturen**
 
-- Thunderbird und Evolution überspringen neu eingetroffene Nachrichten nicht mehr
-- Outlook für iOS und Android kann Mails senden, die Serversuche in iOS Mail funktioniert wieder, und der iOS-Kalender kann wieder Termine anlegen
-- Apple Mail synchronisiert die Ordnerliste über Exchange ohne Absturz, und Outlook im Cache-Modus zeigt den Text von Nachrichten mit großen HTML-Teilen
-- Einladungs-Mails zeigen die Zeitzone von Zeiten in UTC oder mit festem Versatz
-- Korrekturen bei Sieve-Skripten, Mailregeln und JMAP
+- iPhones blockieren das Senden nicht mehr, nachdem sie viele ruhende Verbindungen gehalten haben, und Outlook für Mac kann das Konto hinzufügen
+- Outlook im Cache-Modus übernimmt ohne Neustart Ordner, Termine und Kontakte, die in anderen Clients geändert wurden
+- Abwesenheitsantworten kommen von der Adresse, an die die Mail gesendet wurde
+- Webkonsole: Kalender, Adressbücher und Postfächer mit Inhalt lassen sich löschen, und Dashboard-Diagramme dehnen kurze Spitzen nicht mehr auf Stunden aus
 
-[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.1)`,
-    pl_PL: `Zaktualizowano Stalwart do 1.2.1.
+[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
+    pl_PL: `Zaktualizowano Stalwart do 1.2.2.
+
+**Po aktualizacji**
+
+- W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby nowe kontrole kodów QR były punktowane
+- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w nowym ustawieniu uwierzytelniania trasy przekazywania
+
+**Nowości**
+
+- Planowane kopie zapasowe online magazynu poczty do katalogu lub magazynu zgodnego z S3
+- Filtr spamu odczytuje kody QR w obrazach i wiadomościach
+- Mieszczą się podpisy e-mail z osadzonym logo, a klienci IMAP mogą prosić o skompresowane połączenia
+- Skrzynki grupowe pojawiają się w Outlooku, Apple Mail i na urządzeniach ActiveSync
 
 **Bezpieczeństwo**
 
-- Hasło aplikacji ani klucz API nie mogą już zmienić hasła konta ani usunąć uwierzytelniania dwuskładnikowego
-- Użytkownik, któremu udostępniono skrzynkę, nie może już zmienić, komu jeszcze jest udostępniona, jeśli nie ma prawa jej udostępniać
-- Nazwa udostępnionej skrzynki nie może już wstrzykiwać odpowiedzi do sesji IMAP innego użytkownika
-- Spreparowana podpisana wiadomość nie może już zawiesić serwera
+- Konta bez uprawnienia do wysyłania poczty nie mogą już jej wysyłać przez filtry poczty ani API JMAP
+- Hasła aplikacji i klucze API nie mają już dostępu przez Exchange, WebDAV ani push do poczty, kalendarzy czy kontaktów, do których nie mają uprawnień
+- Nieudane logowania nie zapisują już w dzienniku podanych danych uwierzytelniających
 
 **Poprawki**
 
-- Thunderbird i Evolution nie pomijają już nowo przychodzących wiadomości
-- Outlook na iOS i Androida może wysyłać pocztę, wyszukiwanie na serwerze w iOS Mail znów działa, a Kalendarz iOS znów może tworzyć wydarzenia
-- Apple Mail synchronizuje listę folderów przez Exchange bez awarii, a Outlook w trybie buforowanym pokazuje treść wiadomości z dużymi częściami HTML
-- Wiadomości z zaproszeniami pokazują strefę czasową godzin podanych w UTC lub ze stałym przesunięciem
-- Poprawki w skryptach Sieve, regułach poczty i JMAP
+- iPhone'y nie blokują już wysyłania po utrzymywaniu wielu bezczynnych połączeń, a Outlook dla Maca może dodać konto
+- Outlook w trybie buforowanym bez ponownego uruchamiania pobiera foldery, wydarzenia i kontakty zmienione w innych klientach
+- Automatyczne odpowiedzi urlopowe przychodzą z adresu, na który wysłano wiadomość
+- Konsola internetowa: można usuwać kalendarze, książki adresowe i skrzynki, które wciąż zawierają elementy, a wykresy panelu nie rozciągają już krótkich skoków na godziny aktywności
 
-[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.1)`,
-    fr_FR: `Stalwart mis à jour vers 1.2.1.
+[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
+    fr_FR: `Stalwart mis à jour vers 1.2.2.
+
+**Après la mise à jour**
+
+- Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les nouvelles vérifications des codes QR soient notées
+- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le nouveau réglage d'authentification de la route de relais
+
+**Nouveautés**
+
+- Sauvegardes en ligne planifiées du stockage de courrier, vers un répertoire ou un stockage compatible S3
+- Le filtre anti-spam lit les codes QR dans les images et les messages
+- Les signatures d'e-mail avec un logo intégré tiennent, et les clients IMAP peuvent demander des connexions compressées
+- Les boîtes aux lettres de groupe apparaissent dans Outlook, Apple Mail et sur les appareils ActiveSync
 
 **Sécurité**
 
-- Un mot de passe d'application ou une clé d'API ne peut plus changer le mot de passe du compte ni retirer l'authentification à deux facteurs
-- Un utilisateur avec qui une boîte aux lettres est partagée ne peut plus changer avec qui elle est partagée sauf s'il a le droit de la partager
-- Le nom d'une boîte aux lettres partagée ne peut plus injecter de réponses dans la session IMAP d'un autre utilisateur
-- Un message signé malveillant ne peut plus faire planter le serveur
+- Les comptes sans autorisation d'envoi ne peuvent plus envoyer de courrier via les filtres de messagerie ou l'API JMAP
+- Les mots de passe d'application et les clés d'API n'accèdent plus, via Exchange, WebDAV ou push, au courrier, aux calendriers ou aux contacts pour lesquels ils n'ont pas d'autorisation
+- Les connexions échouées n'écrivent plus l'identifiant présenté dans le journal
 
 **Corrections**
 
-- Thunderbird et Evolution n'ignorent plus les messages nouvellement arrivés
-- Outlook pour iOS et Android peut envoyer du courrier, la recherche sur le serveur d'iOS Mail fonctionne à nouveau et le Calendrier iOS peut de nouveau créer des événements
-- Apple Mail synchronise la liste des dossiers via Exchange sans planter, et Outlook en mode mis en cache affiche le corps des messages comportant de grandes parties HTML
-- Les e-mails d'invitation indiquent le fuseau horaire des heures données en UTC ou avec un décalage fixe
-- Corrections dans les scripts Sieve, les règles de messagerie et JMAP
+- Les iPhone ne bloquent plus l'envoi après avoir maintenu de nombreuses connexions inactives, et Outlook pour Mac peut ajouter le compte
+- Outlook en mode mis en cache récupère sans redémarrage les dossiers, événements et contacts modifiés depuis d'autres clients
+- Les réponses d'absence partent de l'adresse à laquelle le courrier a été envoyé
+- Console web : les calendriers, carnets d'adresses et boîtes aux lettres contenant encore des éléments peuvent être supprimés, et les graphiques du tableau de bord n'étirent plus de brefs pics sur des heures d'activité
 
-[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.1)`,
+[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
   },
   migrations: {
     up: async ({ effects }) => {},
