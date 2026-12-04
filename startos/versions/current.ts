@@ -2,8 +2,14 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
   version: '1.2.3:0',
+  // Keep the pre-1.2.2 steps while updates can skip its release notes.
   releaseNotes: {
     en_US: `Updated Stalwart to 1.2.3.
+
+**After updating from a version older than 1.2.2**
+
+- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's Authentication setting
+- In the web console, run a spam filter maintenance task that updates the rules, so the QR code checks are scored
 
 **Features**
 
@@ -26,6 +32,11 @@ export const current = VersionInfo.of({
 [Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
     es_ES: `Stalwart actualizado a 1.2.3.
 
+**Después de actualizar desde una versión anterior a la 1.2.2**
+
+- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el ajuste de autenticación de la ruta de reenvío
+- En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las comprobaciones de códigos QR
+
 **Novedades**
 
 - Los eventos de calendario, contactos, archivos y scripts Sieve eliminados se archivan y se pueden restaurar
@@ -46,6 +57,11 @@ export const current = VersionInfo.of({
 
 [Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
     de_DE: `Stalwart auf 1.2.3 aktualisiert.
+
+**Nach einem Update von einer Version vor 1.2.2**
+
+- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der Authentifizierungseinstellung der Relay-Route erneut ein
+- Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die QR-Code-Prüfungen bewertet werden
 
 **Neuerungen**
 
@@ -68,6 +84,11 @@ export const current = VersionInfo.of({
 [Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
     pl_PL: `Zaktualizowano Stalwart do 1.2.3.
 
+**Po aktualizacji z wersji starszej niż 1.2.2**
+
+- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w ustawieniu uwierzytelniania trasy przekazywania
+- W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby kontrole kodów QR były punktowane
+
 **Nowości**
 
 - Usunięte wydarzenia kalendarza, kontakty, pliki i skrypty Sieve są archiwizowane i można je przywrócić
@@ -88,6 +109,11 @@ export const current = VersionInfo.of({
 
 [Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
     fr_FR: `Stalwart mis à jour vers 1.2.3.
+
+**Après une mise à jour depuis une version antérieure à 1.2.2**
+
+- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route de relais
+- Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les vérifications des codes QR soient notées
 
 **Nouveautés**
 
