@@ -2,7 +2,7 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
   version: '1.2.3:0',
-  // Keep the pre-1.2.2 steps while updates can skip its release notes.
+  // Keep the pre-1.2.2 steps while an update can skip 1.2.2's release notes.
   releaseNotes: {
     en_US: `Updated Stalwart to 1.2.3.
 
