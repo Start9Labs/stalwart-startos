@@ -1,148 +1,139 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.2.2:0',
+  version: '1.2.3:0',
+  // Keep the pre-1.2.2 steps while an update can skip 1.2.2's release notes.
   releaseNotes: {
-    en_US: `Updated Stalwart to 1.2.2.
+    en_US: `Updated Stalwart to 1.2.3.
 
-**After updating**
+**After updating from a version older than 1.2.2**
 
-- In the web console, run a spam filter maintenance task that updates the rules, so the new QR code checks are scored
-- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's new authentication setting
+- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's Authentication setting
+- In the web console, run a spam filter maintenance task that updates the rules, so the QR code checks are scored
 
 **Features**
 
-- Scheduled online backups of the mail store, to a directory or S3-compatible storage
-- The spam filter reads QR codes in images and messages
-- Email signatures with an inline logo fit, and IMAP clients can ask for compressed connections
-- Group mailboxes show up in Outlook, Apple Mail and on ActiveSync devices
+- Deleted calendar events, contacts, files and Sieve scripts are archived and can be restored
+- Users can send from sub-addresses of their own addresses, such as jane+shop@example.com
+- Outlook for Mac can view and change folder sharing
 
 **Security**
 
-- Accounts that may not send mail can no longer send it through mail filters or the JMAP API
-- App passwords and API keys no longer reach mail, calendars or contacts they lack permission for over Exchange, WebDAV or push
-- Failed logins no longer write the presented credential to the log
+- App passwords, API keys and roles are enforced for creating, changing and deleting items over Exchange and ActiveSync
+- Open sessions end when their app password or API key expires or their sign-in grant is revoked
+- Oversized reports and crafted PDF attachments can no longer exhaust the server's memory
 
 **Fixes**
 
-- iPhones no longer block sending after holding many idle connections, and Outlook for Mac can add the account
-- Outlook in cached mode picks up folders, events and contacts changed from other clients without a restart
-- Vacation replies come from the address the mail was sent to
-- Web console: calendars, address books and mailboxes that still hold items can be deleted, and dashboard charts no longer stretch short bursts into hours of activity
+- Apple Mail no longer drops the connection when fetching large messages
+- Classic Outlook can accept meeting requests
+- Web console: no longer crashes when the browser translates the page, and Save is enabled as soon as a field is edited
 
-[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
-    es_ES: `Stalwart actualizado a 1.2.2.
+[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
+    es_ES: `Stalwart actualizado a 1.2.3.
 
-**Después de actualizar**
+**Después de actualizar desde una versión anterior a la 1.2.2**
 
-- En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las nuevas comprobaciones de códigos QR
-- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el nuevo ajuste de autenticación de la ruta de reenvío
+- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el ajuste de autenticación de la ruta de reenvío
+- En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las comprobaciones de códigos QR
 
 **Novedades**
 
-- Copias de seguridad en línea programadas del almacén de correo, en un directorio o en almacenamiento compatible con S3
-- El filtro de spam lee códigos QR en imágenes y mensajes
-- Caben las firmas de correo con un logotipo incrustado, y los clientes IMAP pueden pedir conexiones comprimidas
-- Los buzones de grupo aparecen en Outlook, Apple Mail y en dispositivos ActiveSync
+- Los eventos de calendario, contactos, archivos y scripts Sieve eliminados se archivan y se pueden restaurar
+- Los usuarios pueden enviar desde subdirecciones de sus propias direcciones, como jane+shop@example.com
+- Outlook para Mac puede ver y cambiar el uso compartido de carpetas
 
 **Seguridad**
 
-- Las cuentas sin permiso para enviar correo ya no pueden enviarlo mediante filtros de correo ni la API JMAP
-- Las contraseñas de aplicación y las claves de API ya no acceden a correo, calendarios o contactos para los que no tienen permiso por Exchange, WebDAV o push
-- Los inicios de sesión fallidos ya no escriben en el registro la credencial presentada
+- Los permisos de contraseñas de aplicación, claves de API y roles se aplican al crear, cambiar y eliminar elementos por Exchange y ActiveSync
+- Las sesiones abiertas terminan cuando su contraseña de aplicación o clave de API caduca o se revoca su autorización de inicio de sesión
+- Los informes de tamaño excesivo y los adjuntos PDF manipulados ya no pueden agotar la memoria del servidor
 
 **Correcciones**
 
-- Los iPhone ya no bloquean el envío tras mantener muchas conexiones inactivas, y Outlook para Mac puede añadir la cuenta
-- Outlook en modo caché recoge sin reiniciar las carpetas, eventos y contactos cambiados desde otros clientes
-- Las respuestas automáticas de vacaciones salen de la dirección a la que se envió el correo
-- Consola web: se pueden eliminar calendarios, libretas de direcciones y buzones que aún contienen elementos, y los gráficos del panel ya no convierten picos breves en horas de actividad
+- Apple Mail ya no pierde la conexión al descargar mensajes grandes
+- Outlook clásico puede aceptar convocatorias de reunión
+- Consola web: ya no falla cuando el navegador traduce la página, y Guardar se activa en cuanto se edita un campo
 
-[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
-    de_DE: `Stalwart auf 1.2.2 aktualisiert.
+[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
+    de_DE: `Stalwart auf 1.2.3 aktualisiert.
 
-**Nach dem Update**
+**Nach einem Update von einer Version vor 1.2.2**
 
-- Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die neuen QR-Code-Prüfungen bewertet werden
-- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der neuen Authentifizierungseinstellung der Relay-Route erneut ein
+- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der Authentifizierungseinstellung der Relay-Route erneut ein
+- Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die QR-Code-Prüfungen bewertet werden
 
 **Neuerungen**
 
-- Geplante Online-Backups des Mailspeichers in ein Verzeichnis oder S3-kompatiblen Speicher
-- Der Spamfilter liest QR-Codes in Bildern und Nachrichten
-- E-Mail-Signaturen mit eingebettetem Logo passen hinein, und IMAP-Clients können komprimierte Verbindungen anfordern
-- Gruppenpostfächer erscheinen in Outlook, Apple Mail und auf ActiveSync-Geräten
+- Gelöschte Kalendertermine, Kontakte, Dateien und Sieve-Skripte werden archiviert und lassen sich wiederherstellen
+- Benutzer können von Unteradressen ihrer eigenen Adressen senden, etwa jane+shop@example.com
+- Outlook für Mac kann die Ordnerfreigabe anzeigen und ändern
 
 **Sicherheit**
 
-- Konten ohne Sendeberechtigung können keine Mails mehr über Mailfilter oder die JMAP-API senden
-- App-Passwörter und API-Schlüssel erreichen über Exchange, WebDAV oder Push keine Mails, Kalender oder Kontakte mehr, für die ihnen die Berechtigung fehlt
-- Fehlgeschlagene Anmeldungen schreiben die verwendeten Zugangsdaten nicht mehr ins Log
+- Die Berechtigungen von App-Passwörtern, API-Schlüsseln und Rollen gelten beim Erstellen, Ändern und Löschen über Exchange und ActiveSync
+- Offene Sitzungen enden, wenn ihr App-Passwort oder API-Schlüssel abläuft oder ihre Anmeldefreigabe widerrufen wird
+- Übergroße Berichte und manipulierte PDF-Anhänge können den Speicher des Servers nicht mehr erschöpfen
 
 **Korrekturen**
 
-- iPhones blockieren das Senden nicht mehr, nachdem sie viele ruhende Verbindungen gehalten haben, und Outlook für Mac kann das Konto hinzufügen
-- Outlook im Cache-Modus übernimmt ohne Neustart Ordner, Termine und Kontakte, die in anderen Clients geändert wurden
-- Abwesenheitsantworten kommen von der Adresse, an die die Mail gesendet wurde
-- Webkonsole: Kalender, Adressbücher und Postfächer mit Inhalt lassen sich löschen, und Dashboard-Diagramme dehnen kurze Spitzen nicht mehr auf Stunden aus
+- Apple Mail verliert beim Abrufen großer Nachrichten nicht mehr die Verbindung
+- Klassisches Outlook kann Besprechungsanfragen annehmen
+- Webkonsole: stürzt nicht mehr ab, wenn der Browser die Seite übersetzt, und Speichern ist aktiv, sobald ein Feld bearbeitet wird
 
-[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
-    pl_PL: `Zaktualizowano Stalwart do 1.2.2.
+[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
+    pl_PL: `Zaktualizowano Stalwart do 1.2.3.
 
-**Po aktualizacji**
+**Po aktualizacji z wersji starszej niż 1.2.2**
 
-- W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby nowe kontrole kodów QR były punktowane
-- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w nowym ustawieniu uwierzytelniania trasy przekazywania
+- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w ustawieniu uwierzytelniania trasy przekazywania
+- W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby kontrole kodów QR były punktowane
 
 **Nowości**
 
-- Planowane kopie zapasowe online magazynu poczty do katalogu lub magazynu zgodnego z S3
-- Filtr spamu odczytuje kody QR w obrazach i wiadomościach
-- Mieszczą się podpisy e-mail z osadzonym logo, a klienci IMAP mogą prosić o skompresowane połączenia
-- Skrzynki grupowe pojawiają się w Outlooku, Apple Mail i na urządzeniach ActiveSync
+- Usunięte wydarzenia kalendarza, kontakty, pliki i skrypty Sieve są archiwizowane i można je przywrócić
+- Użytkownicy mogą wysyłać z podadresów własnych adresów, np. jane+shop@example.com
+- Outlook dla Maca może wyświetlać i zmieniać udostępnianie folderów
 
 **Bezpieczeństwo**
 
-- Konta bez uprawnienia do wysyłania poczty nie mogą już jej wysyłać przez filtry poczty ani API JMAP
-- Hasła aplikacji i klucze API nie mają już dostępu przez Exchange, WebDAV ani push do poczty, kalendarzy czy kontaktów, do których nie mają uprawnień
-- Nieudane logowania nie zapisują już w dzienniku podanych danych uwierzytelniających
+- Uprawnienia haseł aplikacji, kluczy API i ról obowiązują przy tworzeniu, zmienianiu i usuwaniu elementów przez Exchange i ActiveSync
+- Otwarte sesje kończą się, gdy ich hasło aplikacji lub klucz API wygaśnie albo zostanie cofnięta ich zgoda logowania
+- Zbyt duże raporty i spreparowane załączniki PDF nie mogą już wyczerpać pamięci serwera
 
 **Poprawki**
 
-- iPhone'y nie blokują już wysyłania po utrzymywaniu wielu bezczynnych połączeń, a Outlook dla Maca może dodać konto
-- Outlook w trybie buforowanym bez ponownego uruchamiania pobiera foldery, wydarzenia i kontakty zmienione w innych klientach
-- Automatyczne odpowiedzi urlopowe przychodzą z adresu, na który wysłano wiadomość
-- Konsola internetowa: można usuwać kalendarze, książki adresowe i skrzynki, które wciąż zawierają elementy, a wykresy panelu nie rozciągają już krótkich skoków na godziny aktywności
+- Apple Mail nie traci już połączenia przy pobieraniu dużych wiadomości
+- Klasyczny Outlook może akceptować zaproszenia na spotkania
+- Konsola internetowa: nie ulega już awarii, gdy przeglądarka tłumaczy stronę, a Zapisz jest aktywne od razu po edycji pola
 
-[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
-    fr_FR: `Stalwart mis à jour vers 1.2.2.
+[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
+    fr_FR: `Stalwart mis à jour vers 1.2.3.
 
-**Après la mise à jour**
+**Après une mise à jour depuis une version antérieure à 1.2.2**
 
-- Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les nouvelles vérifications des codes QR soient notées
-- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le nouveau réglage d'authentification de la route de relais
+- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route de relais
+- Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les vérifications des codes QR soient notées
 
 **Nouveautés**
 
-- Sauvegardes en ligne planifiées du stockage de courrier, vers un répertoire ou un stockage compatible S3
-- Le filtre anti-spam lit les codes QR dans les images et les messages
-- Les signatures d'e-mail avec un logo intégré tiennent, et les clients IMAP peuvent demander des connexions compressées
-- Les boîtes aux lettres de groupe apparaissent dans Outlook, Apple Mail et sur les appareils ActiveSync
+- Les événements de calendrier, contacts, fichiers et scripts Sieve supprimés sont archivés et peuvent être restaurés
+- Les utilisateurs peuvent envoyer depuis des sous-adresses de leurs propres adresses, comme jane+shop@example.com
+- Outlook pour Mac peut afficher et modifier le partage des dossiers
 
 **Sécurité**
 
-- Les comptes sans autorisation d'envoi ne peuvent plus envoyer de courrier via les filtres de messagerie ou l'API JMAP
-- Les mots de passe d'application et les clés d'API n'accèdent plus, via Exchange, WebDAV ou push, au courrier, aux calendriers ou aux contacts pour lesquels ils n'ont pas d'autorisation
-- Les connexions échouées n'écrivent plus l'identifiant présenté dans le journal
+- Les autorisations des mots de passe d'application, des clés d'API et des rôles s'appliquent à la création, la modification et la suppression d'éléments via Exchange et ActiveSync
+- Les sessions ouvertes prennent fin lorsque leur mot de passe d'application ou leur clé d'API expire ou que leur autorisation de connexion est révoquée
+- Les rapports surdimensionnés et les pièces jointes PDF piégées ne peuvent plus épuiser la mémoire du serveur
 
 **Corrections**
 
-- Les iPhone ne bloquent plus l'envoi après avoir maintenu de nombreuses connexions inactives, et Outlook pour Mac peut ajouter le compte
-- Outlook en mode mis en cache récupère sans redémarrage les dossiers, événements et contacts modifiés depuis d'autres clients
-- Les réponses d'absence partent de l'adresse à laquelle le courrier a été envoyé
-- Console web : les calendriers, carnets d'adresses et boîtes aux lettres contenant encore des éléments peuvent être supprimés, et les graphiques du tableau de bord n'étirent plus de brefs pics sur des heures d'activité
+- Apple Mail ne perd plus la connexion lors de la récupération de messages volumineux
+- Outlook classique peut accepter les invitations à des réunions
+- Console web : ne plante plus lorsque le navigateur traduit la page, et Enregistrer est activé dès qu'un champ est modifié
 
-[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.2)`,
+[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
   },
   migrations: {
     up: async ({ effects }) => {},
