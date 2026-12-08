@@ -1,4 +1,4 @@
-import { configJson, storeJson } from './fileModels/store.json'
+import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { consoleBaseUrls } from './interfaces'
 import { withMaintenanceStalwart } from './maintenance'
@@ -8,6 +8,7 @@ import {
   checkLive,
   getStalwartSub,
   installConsoleBundle,
+  requireStalwartConfig,
   separateConsoleListener,
   setAdminAccountPassword,
   syncConsoleClient,
@@ -23,14 +24,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
       adminPasswordSet,
     }))
     .const(effects)
-  if (
-    !store?.adminPasswordSet ||
-    !store.hostname ||
-    !store.domain ||
-    ((await storeJson.read((s) => s.bootstrapped).once()) &&
-      (await configJson.read().once()) === null)
-  ) {
+  if (!store?.adminPasswordSet || !store.hostname || !store.domain) {
     throw new Error(i18n('Stalwart has not been set up yet'))
+  }
+  if (await storeJson.read((s) => s.bootstrapped).once()) {
+    await requireStalwartConfig()
   }
   const { hostname, domain } = store
 

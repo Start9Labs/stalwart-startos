@@ -9,7 +9,7 @@ export const current = VersionInfo.of({
 
 **After updating from a version older than 1.2.2**
 
-- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's Authentication setting
+- If your outgoing relay used a username and password and the route no longer has authentication configured, re-enter the credentials in the route's Authentication setting
 - In the web console, run a spam filter maintenance task that updates the rules, so the QR code checks are scored
 
 **Features**
@@ -35,7 +35,7 @@ export const current = VersionInfo.of({
 
 **Después de actualizar desde una versión anterior a la 1.2.2**
 
-- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el ajuste de autenticación de la ruta de reenvío
+- Si tu servidor de reenvío usaba un usuario y una contraseña y la ruta ya no tiene autenticación configurada, vuelve a introducir las credenciales en el ajuste de autenticación de la ruta
 - En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las comprobaciones de códigos QR
 
 **Novedades**
@@ -61,7 +61,7 @@ export const current = VersionInfo.of({
 
 **Nach einem Update von einer Version vor 1.2.2**
 
-- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der Authentifizierungseinstellung der Relay-Route erneut ein
+- Wenn dein ausgehendes Relay einen Benutzernamen und ein Passwort verwendete und in der Route keine Authentifizierung mehr eingestellt ist, gib die Zugangsdaten dort erneut ein
 - Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die QR-Code-Prüfungen bewertet werden
 
 **Neuerungen**
@@ -87,7 +87,7 @@ export const current = VersionInfo.of({
 
 **Po aktualizacji z wersji starszej niż 1.2.2**
 
-- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w ustawieniu uwierzytelniania trasy przekazywania
+- Jeśli przekaźnik poczty wychodzącej używał nazwy użytkownika i hasła, a trasa nie ma już skonfigurowanego uwierzytelniania, wprowadź te dane ponownie w ustawieniach uwierzytelniania trasy
 - W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby kontrole kodów QR były punktowane
 
 **Nowości**
@@ -113,7 +113,7 @@ export const current = VersionInfo.of({
 
 **Après une mise à jour depuis une version antérieure à 1.2.2**
 
-- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route de relais
+- Si le relais sortant utilisait un nom d'utilisateur et un mot de passe et que sa route n'a plus d'authentification configurée, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route
 - Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les vérifications des codes QR soient notées
 
 **Nouveautés**

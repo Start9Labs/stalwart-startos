@@ -1,5 +1,6 @@
 import { healthFns, T } from '@start9labs/start-sdk'
 import { pbkdf2Sync, randomBytes } from 'node:crypto'
+import { configJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 
@@ -45,6 +46,13 @@ export const mounts = sdk.Mounts.of()
     mountpoint: dataDir,
     readonly: false,
   })
+
+// Without its config, Stalwart boots an empty in-memory store.
+export async function requireStalwartConfig() {
+  if ((await configJson.read().once()) === null) {
+    throw new Error(i18n('Stalwart has not been set up yet'))
+  }
+}
 
 export const getStalwartSub = (effects: T.Effects, name: string) =>
   sdk.SubContainer.of(effects, { imageId: 'stalwart' }, mounts, name)

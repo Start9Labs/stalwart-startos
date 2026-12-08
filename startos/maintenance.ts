@@ -12,6 +12,7 @@ import {
   installConsoleBundle,
   maintenancePort,
   recoveryAdminUser,
+  requireStalwartConfig,
 } from './utils'
 
 // Runs a Stalwart whose recovery admin, with a random single-use password, exists only for this call.
@@ -30,7 +31,10 @@ export async function withMaintenanceStalwart(
     len: 32,
   })
   const port = normalMode ? httpPort : maintenancePort
-  if (normalMode) await sdk.clearBindings(effects, { except: [] })
+  if (normalMode) {
+    await requireStalwartConfig()
+    await sdk.clearBindings(effects, { except: [] })
+  }
   try {
     await sdk.Daemons.of(effects)
       .addOneshot('chown', {
@@ -70,7 +74,7 @@ export async function withMaintenanceStalwart(
   }
 }
 
-// Adds the permissions a new Stalwart release grants to the default roles an earlier release created.
+// Preserves explicitly disabled permissions on default roles.
 export async function updateRolePermissions(effects: T.Effects) {
   if (!(await storeJson.read((s) => s.bootstrapped).once())) return
   // Stalwart applies STALWART_UPDATE_ROLE_PERMISSIONS only on a normal start.
