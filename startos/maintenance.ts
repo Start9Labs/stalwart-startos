@@ -74,7 +74,7 @@ export async function withMaintenanceStalwart(
   }
 }
 
-// Preserves explicitly disabled permissions on default roles.
+// Adds the permissions a new Stalwart release grants to the default roles an earlier release created.
 export async function updateRolePermissions(effects: T.Effects) {
   if (!(await storeJson.read((s) => s.bootstrapped).once())) return
   // Stalwart applies STALWART_UPDATE_ROLE_PERMISSIONS only on a normal start.
