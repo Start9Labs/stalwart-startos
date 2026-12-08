@@ -1,4 +1,5 @@
 import { T, utils } from '@start9labs/start-sdk'
+import { storeJson } from './fileModels/store.json'
 import { setInterfaces } from './interfaces'
 import { sdk } from './sdk'
 import {
@@ -8,6 +9,7 @@ import {
   getStalwartSub,
   hashPassword,
   httpPort,
+  installConsoleBundle,
   maintenancePort,
   recoveryAdminUser,
 } from './utils'
@@ -66,4 +68,14 @@ export async function withMaintenanceStalwart(
   } finally {
     if (normalMode) await setInterfaces(effects)
   }
+}
+
+// Adds the permissions a new Stalwart release grants to the default roles an earlier release created.
+export async function updateRolePermissions(effects: T.Effects) {
+  if (!(await storeJson.read((s) => s.bootstrapped).once())) return
+  // Stalwart applies STALWART_UPDATE_ROLE_PERMISSIONS only on a normal start.
+  await withMaintenanceStalwart(effects, 'roles', installConsoleBundle, {
+    normalMode: true,
+    env: { STALWART_UPDATE_ROLE_PERMISSIONS: 'true' },
+  })
 }

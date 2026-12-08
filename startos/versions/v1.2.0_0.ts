@@ -1,7 +1,5 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import { storeJson } from '../fileModels/store.json'
-import { withMaintenanceStalwart } from '../maintenance'
-import { installConsoleBundle } from '../utils'
+import { updateRolePermissions } from '../maintenance'
 
 export const v_1_2_0_0 = VersionInfo.of({
   version: '1.2.0:0',
@@ -68,14 +66,7 @@ export const v_1_2_0_0 = VersionInfo.of({
 [Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.0)`,
   },
   migrations: {
-    up: async ({ effects }) => {
-      if (!(await storeJson.read((s) => s.bootstrapped).once())) return
-      // Stalwart applies STALWART_UPDATE_ROLE_PERMISSIONS only on a normal start.
-      await withMaintenanceStalwart(effects, 'roles', installConsoleBundle, {
-        normalMode: true,
-        env: { STALWART_UPDATE_ROLE_PERMISSIONS: 'true' },
-      })
-    },
+    up: async ({ effects }) => updateRolePermissions(effects),
     down: IMPOSSIBLE,
   },
 })
