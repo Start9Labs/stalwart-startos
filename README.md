@@ -42,9 +42,13 @@ Three subcontainers run from that image on every start:
 | `maintenance-sub`   | image user (`stalwart`, uid 2000) | A temporary Stalwart the package configures over JMAP, stopped before the server starts |
 | `stalwart-sub`      | image user (`stalwart`, uid 2000) | The server itself                                                                       |
 
-During first-run bootstrap (see [Installation and First-Run Flow](#installation-and-first-run-flow)) the same image runs briefly as `bootstrap-sub`, `bootstrap-chown`, `configure-sub` and `configure-chown`; none of them exist once the service is running normally.
+During first-run bootstrap (see [Installation and First-Run Flow](#installation-and-first-run-flow)) the same image runs briefly as `bootstrap-sub`, `bootstrap-chown`, `configure-sub` and `configure-chown`. A role-permission migration uses `roles-sub` and `roles-chown`.
 
-Every JMAP call the package makes on its own goes to one of those temporary runs (`withMaintenanceStalwart`). Each run generates a random password and starts Stalwart in recovery mode (`STALWART_RECOVERY_MODE=1`) with `STALWART_RECOVERY_ADMIN=stalwart-startos:<hash>`; Stalwart accepts a PHC hash in place of the password, and the package authenticates as `stalwart-startos`. Recovery mode opens none of the configured listeners and no mail queue, only one HTTP listener on `STALWART_RECOVERY_MODE_BIND`:`STALWART_RECOVERY_MODE_PORT`, which the package sets to `127.0.0.1:18080`. No interface binds that port and the listener is on loopback, so neither other services on the server nor anything outside it can reach it; the run's random 32-character password guards it besides. The server itself also starts with `STALWART_RECOVERY_MODE_BIND=127.0.0.1`, so any recovery listener it opens stays on loopback. The second bootstrap run is the exception: it has to be a normal start, so it opens the configured listeners. It disables all of the package's bindings with `clearBindings` for its duration and re-runs `setInterfaces` afterwards, which enables them again with the user's address choices intact. When a run stops, the package discards the password. The server itself starts without `STALWART_RECOVERY_ADMIN`, so no recovery admin exists while it serves, and the package holds no credential for it. The user signs in as `admin`, which Stalwart resolves to its current default email domain. This is a regular account with the Admin role, whose password `set-admin-password` sets.
+Every JMAP call the package makes on its own goes to a temporary run (`withMaintenanceStalwart`). Each run sets `STALWART_RECOVERY_ADMIN=stalwart-startos:<hash>` with a PHC hash of a random 32-character password and discards the password when it stops. In recovery mode (`STALWART_RECOVERY_MODE=1`), Stalwart opens no configured listeners and does not run the mail queue. Its only listener is on `127.0.0.1:18080` (`STALWART_RECOVERY_MODE_BIND` and `STALWART_RECOVERY_MODE_PORT`), unreachable from other services.
+
+Temporary normal-mode starts provision default listeners during bootstrap or repair, or refresh permissions on default roles during an upgrade (`STALWART_UPDATE_ROLE_PERMISSIONS=true`). They require `etc/config.json` and open Stalwart's configured listeners. The package disables its StartOS bindings with `clearBindings` and restores them with `setInterfaces`, preserving the user's address choices. Disabling the bindings does not isolate the listeners from the service bridge.
+
+The server itself pins any recovery listener to `127.0.0.1` and starts without `STALWART_RECOVERY_ADMIN`. The user signs in as `admin`, a regular account with the Admin role in Stalwart's default email domain. `set-admin-password` sets its password.
 
 ## Volume and Data Layout
 
@@ -178,6 +182,7 @@ startos_managed_env_vars:
   - STALWART_RECOVERY_MODE # maintenance runs only
   - STALWART_RECOVERY_MODE_BIND # every run, the server included
   - STALWART_RECOVERY_MODE_PORT # maintenance runs only
+  - STALWART_UPDATE_ROLE_PERMISSIONS # role-permission migrations only
 dependencies: none
 interfaces:
   jmap-dav: { type: api, port: 8080 }

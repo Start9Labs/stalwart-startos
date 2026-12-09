@@ -1,142 +1,143 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { updateRolePermissions } from '../maintenance'
 
 export const current = VersionInfo.of({
-  version: '1.2.3:0',
+  version: '1.2.4:0',
   // Keep the pre-1.2.2 steps while an update can skip 1.2.2's release notes.
   releaseNotes: {
-    en_US: `Updated Stalwart to 1.2.3.
+    en_US: `Updated Stalwart to 1.2.4 and its web console to 2.2.0.
 
 **After updating from a version older than 1.2.2**
 
-- If you relay outgoing mail through another server with a username and password, enter those credentials again in the relay route's Authentication setting
+- If your outgoing relay used a username and password and the route no longer has authentication configured, re-enter the credentials in the route's Authentication setting
 - In the web console, run a spam filter maintenance task that updates the rules, so the QR code checks are scored
 
 **Features**
 
-- Deleted calendar events, contacts, files and Sieve scripts are archived and can be restored
-- Users can send from sub-addresses of their own addresses, such as jane+shop@example.com
-- Outlook for Mac can view and change folder sharing
+- Server, tenant and domain branding for the sign-in pages and for calendar invitation and alarm emails
+- Metric alerts can notify by email, SMS, WhatsApp, Telegram, Matrix, Slack, webhook, ntfy, Gotify or PagerDuty
+- Apple Notes on macOS can create and edit notes
 
 **Security**
 
-- App passwords, API keys and roles are enforced for creating, changing and deleting items over Exchange and ActiveSync
-- Open sessions end when their app password or API key expires or their sign-in grant is revoked
-- Oversized reports and crafted PDF attachments can no longer exhaust the server's memory
+- Crafted DMARC, TLS and abuse reports can no longer exhaust the server's memory or stall incoming mail
+- Calendar events with oversized repeat rules can no longer exhaust memory or flood the mail queue
 
 **Fixes**
 
-- Apple Mail no longer drops the connection when fetching large messages
-- Classic Outlook can accept meeting requests
-- Web console: no longer crashes when the browser translates the page, and Save is enabled as soon as a field is edited
+- Calendar invitation and alarm emails and the RSVP page use the built-in templates with your branding; custom templates are no longer used
+- iOS Mail downloads attachments reliably and uses the Junk folder as its spam folder
+- Outlook for Mac can mark mail read, move it and delete it
+- Users without the Impersonate permission can restore their archived items again
 
-[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
-    es_ES: `Stalwart actualizado a 1.2.3.
+[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4)`,
+    es_ES: `Stalwart actualizado a 1.2.4 y su consola web a 2.2.0.
 
 **Después de actualizar desde una versión anterior a la 1.2.2**
 
-- Si reenvías el correo saliente a través de otro servidor con usuario y contraseña, vuelve a introducir esas credenciales en el ajuste de autenticación de la ruta de reenvío
+- Si tu servidor de reenvío usaba un usuario y una contraseña y la ruta ya no tiene autenticación configurada, vuelve a introducir las credenciales en el ajuste de autenticación de la ruta
 - En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las comprobaciones de códigos QR
 
 **Novedades**
 
-- Los eventos de calendario, contactos, archivos y scripts Sieve eliminados se archivan y se pueden restaurar
-- Los usuarios pueden enviar desde subdirecciones de sus propias direcciones, como jane+shop@example.com
-- Outlook para Mac puede ver y cambiar el uso compartido de carpetas
+- Personalización de marca por servidor, inquilino y dominio para las páginas de inicio de sesión y los correos de invitaciones y alarmas de calendario
+- Las alertas de métricas pueden avisar por correo, SMS, WhatsApp, Telegram, Matrix, Slack, webhook, ntfy, Gotify o PagerDuty
+- Apple Notas en macOS puede crear y editar notas
 
 **Seguridad**
 
-- Los permisos de contraseñas de aplicación, claves de API y roles se aplican al crear, cambiar y eliminar elementos por Exchange y ActiveSync
-- Las sesiones abiertas terminan cuando su contraseña de aplicación o clave de API caduca o se revoca su autorización de inicio de sesión
-- Los informes de tamaño excesivo y los adjuntos PDF manipulados ya no pueden agotar la memoria del servidor
+- Los informes DMARC, TLS y de abuso manipulados ya no pueden agotar la memoria del servidor ni bloquear el correo entrante
+- Los eventos de calendario con reglas de repetición excesivas ya no pueden agotar la memoria ni saturar la cola de correo
 
 **Correcciones**
 
-- Apple Mail ya no pierde la conexión al descargar mensajes grandes
-- Outlook clásico puede aceptar convocatorias de reunión
-- Consola web: ya no falla cuando el navegador traduce la página, y Guardar se activa en cuanto se edita un campo
+- Los correos de invitaciones y alarmas de calendario y la página de respuesta usan las plantillas integradas con tu marca; las plantillas personalizadas ya no se usan
+- Mail de iOS descarga los adjuntos de forma fiable y usa la carpeta Junk como carpeta de spam
+- Outlook para Mac puede marcar correo como leído, moverlo y eliminarlo
+- Los usuarios sin el permiso Impersonate vuelven a poder restaurar sus elementos archivados
 
-[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
-    de_DE: `Stalwart auf 1.2.3 aktualisiert.
+[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4)`,
+    de_DE: `Stalwart auf 1.2.4 und seine Webkonsole auf 2.2.0 aktualisiert.
 
 **Nach einem Update von einer Version vor 1.2.2**
 
-- Wenn du ausgehende Mails über einen anderen Server mit Benutzername und Passwort weiterleitest, gib diese Zugangsdaten in der Authentifizierungseinstellung der Relay-Route erneut ein
+- Wenn dein ausgehendes Relay einen Benutzernamen und ein Passwort verwendete und in der Route keine Authentifizierung mehr eingestellt ist, gib die Zugangsdaten dort erneut ein
 - Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die QR-Code-Prüfungen bewertet werden
 
 **Neuerungen**
 
-- Gelöschte Kalendertermine, Kontakte, Dateien und Sieve-Skripte werden archiviert und lassen sich wiederherstellen
-- Benutzer können von Unteradressen ihrer eigenen Adressen senden, etwa jane+shop@example.com
-- Outlook für Mac kann die Ordnerfreigabe anzeigen und ändern
+- Branding für Server, Mandanten und Domains auf den Anmeldeseiten und in E-Mails zu Kalendereinladungen und -erinnerungen
+- Metrik-Warnungen können per E-Mail, SMS, WhatsApp, Telegram, Matrix, Slack, Webhook, ntfy, Gotify oder PagerDuty benachrichtigen
+- Apple Notizen unter macOS kann Notizen erstellen und bearbeiten
 
 **Sicherheit**
 
-- Die Berechtigungen von App-Passwörtern, API-Schlüsseln und Rollen gelten beim Erstellen, Ändern und Löschen über Exchange und ActiveSync
-- Offene Sitzungen enden, wenn ihr App-Passwort oder API-Schlüssel abläuft oder ihre Anmeldefreigabe widerrufen wird
-- Übergroße Berichte und manipulierte PDF-Anhänge können den Speicher des Servers nicht mehr erschöpfen
+- Manipulierte DMARC-, TLS- und Missbrauchsberichte können den Speicher des Servers nicht mehr erschöpfen oder eingehende Mails blockieren
+- Kalendertermine mit übergroßen Wiederholungsregeln können den Speicher nicht mehr erschöpfen oder die Mail-Warteschlange fluten
 
 **Korrekturen**
 
-- Apple Mail verliert beim Abrufen großer Nachrichten nicht mehr die Verbindung
-- Klassisches Outlook kann Besprechungsanfragen annehmen
-- Webkonsole: stürzt nicht mehr ab, wenn der Browser die Seite übersetzt, und Speichern ist aktiv, sobald ein Feld bearbeitet wird
+- E-Mails zu Kalendereinladungen und -erinnerungen sowie die Antwortseite verwenden die eingebauten Vorlagen mit deinem Branding; eigene Vorlagen werden nicht mehr verwendet
+- iOS Mail lädt Anhänge zuverlässig herunter und verwendet den Junk-Ordner als Spam-Ordner
+- Outlook für Mac kann Mails als gelesen markieren, verschieben und löschen
+- Benutzer ohne die Berechtigung Impersonate können ihre archivierten Elemente wieder wiederherstellen
 
-[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
-    pl_PL: `Zaktualizowano Stalwart do 1.2.3.
+[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4)`,
+    pl_PL: `Zaktualizowano Stalwart do 1.2.4, a jego konsolę internetową do 2.2.0.
 
 **Po aktualizacji z wersji starszej niż 1.2.2**
 
-- Jeśli przekazujesz pocztę wychodzącą przez inny serwer z nazwą użytkownika i hasłem, wprowadź te dane ponownie w ustawieniu uwierzytelniania trasy przekazywania
+- Jeśli przekaźnik poczty wychodzącej używał nazwy użytkownika i hasła, a trasa nie ma już skonfigurowanego uwierzytelniania, wprowadź te dane ponownie w ustawieniach uwierzytelniania trasy
 - W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby kontrole kodów QR były punktowane
 
 **Nowości**
 
-- Usunięte wydarzenia kalendarza, kontakty, pliki i skrypty Sieve są archiwizowane i można je przywrócić
-- Użytkownicy mogą wysyłać z podadresów własnych adresów, np. jane+shop@example.com
-- Outlook dla Maca może wyświetlać i zmieniać udostępnianie folderów
+- Własny branding serwera, najemców i domen na stronach logowania oraz w wiadomościach z zaproszeniami i przypomnieniami kalendarza
+- Alerty metryk mogą powiadamiać przez e-mail, SMS, WhatsApp, Telegram, Matrix, Slack, webhook, ntfy, Gotify lub PagerDuty
+- Notatki Apple w macOS mogą tworzyć i edytować notatki
 
 **Bezpieczeństwo**
 
-- Uprawnienia haseł aplikacji, kluczy API i ról obowiązują przy tworzeniu, zmienianiu i usuwaniu elementów przez Exchange i ActiveSync
-- Otwarte sesje kończą się, gdy ich hasło aplikacji lub klucz API wygaśnie albo zostanie cofnięta ich zgoda logowania
-- Zbyt duże raporty i spreparowane załączniki PDF nie mogą już wyczerpać pamięci serwera
+- Spreparowane raporty DMARC, TLS i o nadużyciach nie mogą już wyczerpać pamięci serwera ani wstrzymać poczty przychodzącej
+- Wydarzenia kalendarza z nadmiernymi regułami powtarzania nie mogą już wyczerpać pamięci ani zalać kolejki poczty
 
 **Poprawki**
 
-- Apple Mail nie traci już połączenia przy pobieraniu dużych wiadomości
-- Klasyczny Outlook może akceptować zaproszenia na spotkania
-- Konsola internetowa: nie ulega już awarii, gdy przeglądarka tłumaczy stronę, a Zapisz jest aktywne od razu po edycji pola
+- Wiadomości z zaproszeniami i przypomnieniami kalendarza oraz strona odpowiedzi używają wbudowanych szablonów z Twoim brandingiem; własne szablony nie są już używane
+- Poczta w iOS niezawodnie pobiera załączniki i używa folderu Junk jako folderu spamu
+- Outlook dla Maca może oznaczać pocztę jako przeczytaną, przenosić ją i usuwać
+- Użytkownicy bez uprawnienia Impersonate znów mogą przywracać zarchiwizowane elementy
 
-[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
-    fr_FR: `Stalwart mis à jour vers 1.2.3.
+[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4)`,
+    fr_FR: `Stalwart mis à jour vers 1.2.4 et sa console web vers 2.2.0.
 
 **Après une mise à jour depuis une version antérieure à 1.2.2**
 
-- Si vous relayez le courrier sortant via un autre serveur avec un nom d'utilisateur et un mot de passe, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route de relais
+- Si le relais sortant utilisait un nom d'utilisateur et un mot de passe et que sa route n'a plus d'authentification configurée, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route
 - Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les vérifications des codes QR soient notées
 
 **Nouveautés**
 
-- Les événements de calendrier, contacts, fichiers et scripts Sieve supprimés sont archivés et peuvent être restaurés
-- Les utilisateurs peuvent envoyer depuis des sous-adresses de leurs propres adresses, comme jane+shop@example.com
-- Outlook pour Mac peut afficher et modifier le partage des dossiers
+- Personnalisation de la marque par serveur, locataire et domaine pour les pages de connexion et les e-mails d'invitation et d'alarme de calendrier
+- Les alertes de métriques peuvent notifier par e-mail, SMS, WhatsApp, Telegram, Matrix, Slack, webhook, ntfy, Gotify ou PagerDuty
+- Apple Notes sur macOS peut créer et modifier des notes
 
 **Sécurité**
 
-- Les autorisations des mots de passe d'application, des clés d'API et des rôles s'appliquent à la création, la modification et la suppression d'éléments via Exchange et ActiveSync
-- Les sessions ouvertes prennent fin lorsque leur mot de passe d'application ou leur clé d'API expire ou que leur autorisation de connexion est révoquée
-- Les rapports surdimensionnés et les pièces jointes PDF piégées ne peuvent plus épuiser la mémoire du serveur
+- Les rapports DMARC, TLS et d'abus piégés ne peuvent plus épuiser la mémoire du serveur ni bloquer le courrier entrant
+- Les événements de calendrier aux règles de répétition démesurées ne peuvent plus épuiser la mémoire ni saturer la file d'envoi
 
 **Corrections**
 
-- Apple Mail ne perd plus la connexion lors de la récupération de messages volumineux
-- Outlook classique peut accepter les invitations à des réunions
-- Console web : ne plante plus lorsque le navigateur traduit la page, et Enregistrer est activé dès qu'un champ est modifié
+- Les e-mails d'invitation et d'alarme de calendrier et la page de réponse utilisent les modèles intégrés avec votre marque ; les modèles personnalisés ne sont plus utilisés
+- Mail sur iOS télécharge les pièces jointes de façon fiable et utilise le dossier Junk comme dossier de spam
+- Outlook pour Mac peut marquer le courrier comme lu, le déplacer et le supprimer
+- Les utilisateurs sans l'autorisation Impersonate peuvent de nouveau restaurer leurs éléments archivés
 
-[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3)`,
+[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4)`,
   },
   migrations: {
-    up: async ({ effects }) => {},
+    up: async ({ effects }) => updateRolePermissions(effects),
     down: IMPOSSIBLE,
   },
 })
