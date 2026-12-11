@@ -55,7 +55,7 @@ export async function withMaintenanceStalwart(
             ...env,
           },
         },
-        ready: { display: null, fn: () => checkLive(port) },
+        ready: { display: null, fn: (signal) => checkLive(signal, port) },
         requires: ['chown'],
       })
       .addOneshot('run', {

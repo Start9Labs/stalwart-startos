@@ -35,13 +35,13 @@ export const adminUser = 'admin'
 
 export const mounts = sdk.Mounts.of()
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: 'etc',
     mountpoint: etcDir,
     readonly: false,
   })
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: 'data',
     mountpoint: dataDir,
     readonly: false,
@@ -64,11 +64,12 @@ export const chownCommand = [
 ] as const satisfies [string, ...string[]]
 
 export async function checkLive(
+  signal: AbortSignal,
   port = httpPort,
 ): Promise<healthFns.HealthCheckResult> {
   try {
     const res = await fetch(`http://127.0.0.1:${port}/healthz/live`, {
-      signal: AbortSignal.timeout(5_000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(5_000)]),
     })
     if (res.ok) return { result: 'success', message: i18n('Stalwart is ready') }
   } catch {}

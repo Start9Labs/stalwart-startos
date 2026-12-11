@@ -75,6 +75,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
 
   const smtp = await mail.bindPort(smtpPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: smtpExternalPort,
     secure: { ssl: false },
@@ -95,6 +96,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
 
   const submissions = await mail.bindPort(submissionsPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: submissionsExternalPort,
     secure: { ssl: false },
@@ -115,6 +117,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
 
   const imaps = await mail.bindPort(imapsPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: imapsExternalPort,
     secure: { ssl: false },
@@ -135,6 +138,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
 
   const sieve = await mail.bindPort(sievePort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: sieveExternalPort,
     secure: { ssl: false },
