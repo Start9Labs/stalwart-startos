@@ -11,25 +11,25 @@ const stateDir = '/var/lib/stalwart-migrate'
 
 const migrateMounts = sdk.Mounts.of()
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: 'etc',
     mountpoint: etcDir,
     readonly: true,
   })
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: 'data',
     mountpoint: dataDir,
     readonly: true,
   })
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: targetSubpath,
     mountpoint: targetDir,
     readonly: false,
   })
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: stateSubpath,
     mountpoint: stateDir,
     readonly: false,
