@@ -32,6 +32,9 @@ export const legacyDir = 'v0.16'
 
 export const recoveryAdminUser = 'stalwart-startos'
 export const adminUser = 'admin'
+export const rolePermissionsUpdateEnv = {
+  STALWART_UPDATE_ROLE_PERMISSIONS: 'true',
+}
 
 export const mounts = sdk.Mounts.of()
   .mountVolume({

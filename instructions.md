@@ -118,7 +118,9 @@ To reach the Admin Console and Account Manager from the internet, enable `mail.e
 
 ### Account Manager
 
-Give your users the Account Manager's address, such as `https://your-server.local:8443/account/` on your local network. They sign in with their own email address and password to change the password, create app passwords for mail clients, and enable two-factor authentication.
+Give your users the Account Manager's address, such as `https://your-server.local:8443/account/` on your local network. They sign in with their own email address and password to change the password, create app passwords for mail clients, and enable two-factor authentication. They can also manage booking pages and meeting polls here.
+
+Use the public **JMAP, Calendars & Contacts** address for [booking, poll and RSVP links](https://stalw.art/docs/collaboration/public-pages/). The Account Manager can stay private.
 
 Users in the internal directory can manage passkeys under **Account > Credentials** and use them for passwordless sign-in. Passkeys work only on an address that uses your setup hostname, so they need `mail.example.com` enabled on the Account Manager, as described under **Where you can sign in**; they do not work at `your-server.local`. Passkeys are not a second factor: signing in with one does not ask for a TOTP code.
 

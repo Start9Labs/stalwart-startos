@@ -13,6 +13,7 @@ import {
   maintenancePort,
   recoveryAdminUser,
   requireStalwartConfig,
+  rolePermissionsUpdateEnv,
 } from './utils'
 
 // Runs a Stalwart whose recovery admin, with a random single-use password, exists only for this call.
@@ -80,6 +81,6 @@ export async function updateRolePermissions(effects: T.Effects) {
   // Stalwart applies STALWART_UPDATE_ROLE_PERMISSIONS only on a normal start.
   await withMaintenanceStalwart(effects, 'roles', installConsoleBundle, {
     normalMode: true,
-    env: { STALWART_UPDATE_ROLE_PERMISSIONS: 'true' },
+    env: rolePermissionsUpdateEnv,
   })
 }

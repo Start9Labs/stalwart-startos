@@ -84,7 +84,7 @@ All bindings share one host (`mail`). The two web listeners are proxied by Start
 
 | Interface id  | Type  | Container port | Published port | Protocol                                 | Purpose                                                                                                   |
 | ------------- | ----- | -------------- | -------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `jmap-dav`    | `api` | 8080           | 80 / 443       | HTTP, TLS terminated by StartOS          | JMAP at `/jmap/`, CalDAV/CardDAV/WebDAV at `/dav/`; also autoconfig, MTA-STS, `.well-known`, ACME HTTP-01 |
+| `jmap-dav`    | `api` | 8080           | 80 / 443       | HTTP, TLS terminated by StartOS          | JMAP at `/jmap/`, CalDAV/CardDAV/WebDAV at `/dav/`; also booking, polls, video links, RSVP, autoconfig, MTA-STS, `.well-known`, ACME HTTP-01 |
 | `admin`       | `ui`  | 8081           | 8081 / 8443    | HTTP, TLS terminated by StartOS          | Web console at `/admin/`                                                                                  |
 | `account`     | `ui`  | 8081           | 8081 / 8443    | same binding                             | Account manager at `/account/`                                                                            |
 | `smtp`        | `api` | 25             | 2525           | SMTP with STARTTLS, forwarded raw        | Inbound MX                                                                                                |
