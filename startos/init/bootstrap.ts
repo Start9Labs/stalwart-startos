@@ -2,7 +2,14 @@ import { configJson, storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { withMaintenanceStalwart } from '../maintenance'
 import { sdk } from '../sdk'
-import { Api, consoleClientId, jmap, jmapQuery, webuiDir } from '../utils'
+import {
+  Api,
+  consoleClientId,
+  jmap,
+  jmapQuery,
+  rolePermissionsUpdateEnv,
+  webuiDir,
+} from '../utils'
 
 export const bootstrap = sdk.setupOnInit(async (effects, _kind, progress) => {
   const store = await storeJson.read().const(effects)
@@ -42,11 +49,12 @@ export const bootstrap = sdk.setupOnInit(async (effects, _kind, progress) => {
     )
   }
 
+  // Default roles can persist before bootstrap completes.
   await withMaintenanceStalwart(
     effects,
     'configure',
     (api) => configure(api, hostname, domain),
-    { normalMode: true },
+    { normalMode: true, env: rolePermissionsUpdateEnv },
   )
   await storeJson.merge(effects, { bootstrapped: true })
 

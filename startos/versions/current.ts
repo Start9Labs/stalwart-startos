@@ -10,6 +10,7 @@ export const current = VersionInfo.of({
 **After updating**
 
 - Reply links in calendar invitations sent before this update no longer work
+- If you used a custom RSVP URL, set the **Public URL** in [Public Pages](https://stalw.art/docs/collaboration/public-pages/) to its base HTTPS address without the RSVP path. This is also the default base address for booking and poll links
 - If an OpenID Connect directory was marked as a trusted provider, add its issuer's host name or address to the Tenant Trusted Destinations system setting
 
 **After updating from a version older than 1.2.2**
@@ -22,7 +23,7 @@ export const current = VersionInfo.of({
 - Booking pages: public scheduling pages for one-on-one, group, round-robin and resource bookings
 - Meeting polls with public voting pages that turn into a calendar event
 - Video meeting rooms for bookings and polls through Zoom, BigBlueButton, Jitsi and other providers
-- Existing user, group and administrator roles receive the permissions the new features need
+- Default roles receive the permissions for the new features unless those permissions are explicitly disabled
 - A language picker on the sign-in page
 
 **Security**
@@ -43,6 +44,7 @@ export const current = VersionInfo.of({
 **Después de actualizar**
 
 - Los enlaces de respuesta de las invitaciones de calendario enviadas antes de esta actualización dejan de funcionar
+- Si usabas una URL de respuesta personalizada, configura la **URL pública** en [Páginas públicas](https://stalw.art/docs/collaboration/public-pages/) con su dirección HTTPS base sin la ruta de respuesta. Esta también será la dirección base predeterminada de los enlaces de reserva y encuesta
 - Si un directorio OpenID Connect estaba marcado como proveedor de confianza, añade el nombre de host o la dirección de su emisor al ajuste del sistema Tenant Trusted Destinations
 
 **Después de actualizar desde una versión anterior a la 1.2.2**
@@ -55,7 +57,7 @@ export const current = VersionInfo.of({
 - Páginas de reserva: páginas públicas de programación de citas individuales, grupales, rotativas y de recursos
 - Encuestas de reunión con páginas públicas de votación que se convierten en un evento de calendario
 - Salas de videollamada para reservas y encuestas mediante Zoom, BigBlueButton, Jitsi y otros proveedores
-- Los roles existentes de usuario, grupo y administrador reciben los permisos que necesitan las nuevas funciones
+- Los roles predeterminados reciben los permisos de las nuevas funciones, salvo los que se hayan desactivado explícitamente
 - Un selector de idioma en la página de inicio de sesión
 
 **Seguridad**
@@ -76,6 +78,7 @@ export const current = VersionInfo.of({
 **Nach dem Update**
 
 - Antwortlinks in Kalendereinladungen, die vor diesem Update verschickt wurden, funktionieren nicht mehr
+- Falls du eine eigene Antwort-URL genutzt hast, setze die **Öffentliche URL** unter [Öffentliche Seiten](https://stalw.art/docs/collaboration/public-pages/) auf deren HTTPS-Basisadresse ohne den Antwortpfad. Sie dient auch als Standardbasis für Buchungs- und Umfragelinks
 - Wenn ein OpenID-Connect-Verzeichnis als vertrauenswürdiger Anbieter markiert war, trage den Hostnamen oder die Adresse seines Ausstellers in die Systemeinstellung Tenant Trusted Destinations ein
 
 **Nach einem Update von einer Version vor 1.2.2**
@@ -88,7 +91,7 @@ export const current = VersionInfo.of({
 - Buchungsseiten: öffentliche Terminseiten für Einzel-, Gruppen-, Rotations- und Ressourcenbuchungen
 - Terminumfragen mit öffentlichen Abstimmungsseiten, die zu einem Kalendertermin werden
 - Videokonferenzräume für Buchungen und Umfragen über Zoom, BigBlueButton, Jitsi und weitere Anbieter
-- Bestehende Benutzer-, Gruppen- und Administratorrollen erhalten die Berechtigungen, die die neuen Funktionen brauchen
+- Standardrollen erhalten die Berechtigungen für die neuen Funktionen, sofern diese nicht ausdrücklich deaktiviert sind
 - Eine Sprachauswahl auf der Anmeldeseite
 
 **Sicherheit**
@@ -109,6 +112,7 @@ export const current = VersionInfo.of({
 **Po aktualizacji**
 
 - Linki odpowiedzi w zaproszeniach kalendarza wysłanych przed tą aktualizacją przestają działać
+- Jeśli używano niestandardowego adresu odpowiedzi, ustaw **Publiczny adres URL** w sekcji [Strony publiczne](https://stalw.art/docs/collaboration/public-pages/) na jego bazowy adres HTTPS bez ścieżki odpowiedzi. Będzie to też domyślny adres bazowy linków do rezerwacji i ankiet
 - Jeśli katalog OpenID Connect był oznaczony jako zaufany dostawca, dodaj nazwę hosta lub adres jego wystawcy do ustawienia systemowego Tenant Trusted Destinations
 
 **Po aktualizacji z wersji starszej niż 1.2.2**
@@ -121,7 +125,7 @@ export const current = VersionInfo.of({
 - Strony rezerwacji: publiczne strony umawiania spotkań indywidualnych, grupowych, rotacyjnych i rezerwacji zasobów
 - Ankiety spotkań z publicznymi stronami głosowania, które zamieniają się w wydarzenie w kalendarzu
 - Pokoje wideokonferencji dla rezerwacji i ankiet przez Zoom, BigBlueButton, Jitsi i innych dostawców
-- Istniejące role użytkownika, grupy i administratora otrzymują uprawnienia potrzebne nowym funkcjom
+- Role domyślne otrzymują uprawnienia do nowych funkcji, z wyjątkiem uprawnień wyłączonych wprost
 - Wybór języka na stronie logowania
 
 **Bezpieczeństwo**
@@ -142,6 +146,7 @@ export const current = VersionInfo.of({
 **Après la mise à jour**
 
 - Les liens de réponse des invitations de calendrier envoyées avant cette mise à jour ne fonctionnent plus
+- Si vous utilisiez une URL de réponse personnalisée, réglez l’**URL publique** dans [Pages publiques](https://stalw.art/docs/collaboration/public-pages/) sur son adresse HTTPS de base sans le chemin de réponse. Elle sert aussi d’adresse de base par défaut pour les liens de réservation et de sondage
 - Si un annuaire OpenID Connect était marqué comme fournisseur de confiance, ajoutez le nom d'hôte ou l'adresse de son émetteur au réglage système Tenant Trusted Destinations
 
 **Après une mise à jour depuis une version antérieure à 1.2.2**
@@ -154,7 +159,7 @@ export const current = VersionInfo.of({
 - Pages de réservation : pages publiques de prise de rendez-vous individuels, de groupe, en rotation et de ressources
 - Sondages de réunion avec des pages de vote publiques qui deviennent un événement de calendrier
 - Salles de visioconférence pour les réservations et les sondages via Zoom, BigBlueButton, Jitsi et d'autres fournisseurs
-- Les rôles existants d'utilisateur, de groupe et d'administrateur reçoivent les permissions dont les nouvelles fonctions ont besoin
+- Les rôles par défaut reçoivent les permissions nécessaires aux nouvelles fonctions, sauf celles explicitement désactivées
 - Un sélecteur de langue sur la page de connexion
 
 **Sécurité**
