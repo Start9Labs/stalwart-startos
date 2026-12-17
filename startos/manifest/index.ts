@@ -16,10 +16,10 @@ export const manifest = setupManifest({
       source: {
         dockerBuild: {
           buildArgs: {
-            IMAGE: 'stalwartlabs/stalwart:v1.3.0',
-            WEBUI_VERSION: 'v2.3.0',
+            IMAGE: 'stalwartlabs/stalwart:v1.3.1',
+            WEBUI_VERSION: 'v2.3.1',
             WEBUI_SHA256:
-              '1a9ea0607c6124d70b11db1783df87ea459b7dd6a5ef68d2b0a0cee868978a31',
+              '8b0151ec68e382c97be9f51d5ea7d6839f0ff3dea15d5763236cc8d9fbcba1dd',
           },
         },
       },
