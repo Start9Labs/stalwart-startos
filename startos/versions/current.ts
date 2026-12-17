@@ -6,6 +6,10 @@ export const current = VersionInfo.of({
   releaseNotes: {
     en_US: `Updated Stalwart to 1.3.1 and its web console to 2.3.1.
 
+**Before updating**
+
+- Rewrite any regular expressions in user Sieve filters that use lookarounds, backreferences or atomic groups. These patterns can stop matching after the update
+
 **After updating from a version older than 1.3.0**
 
 - If you used a custom RSVP URL, set the **Public URL** in [Public Pages](https://stalw.art/docs/collaboration/public-pages/) to its base HTTPS address without the RSVP path. This is also the default base address for booking and poll links
@@ -21,7 +25,7 @@ export const current = VersionInfo.of({
 - Tenant administrators can no longer see the accounts, free/busy or working hours of other tenants
 - Moving an account to another tenant removes its shares with accounts outside the new tenant. Shares left over from earlier moves must be removed by their owner
 - Outgoing mail to domains with an enforced MTA-STS policy always verifies the receiving server's certificate
-- Detailed trace logs no longer contain passwords, tokens or session cookies
+- HTTP trace logs redact authorization credentials and cookies from request headers
 - Hardened Sieve filters and message parsing against oversized or slow inputs
 
 **Fixes**
@@ -36,6 +40,10 @@ export const current = VersionInfo.of({
 
 [Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
     es_ES: `Stalwart actualizado a 1.3.1 y su consola web a 2.3.1.
+
+**Antes de actualizar**
+
+- Reescribe las expresiones regulares de los filtros Sieve de usuario que usen aserciones de búsqueda hacia delante o hacia atrás, referencias hacia atrás o grupos atómicos. Esos patrones pueden dejar de coincidir tras la actualización
 
 **Después de actualizar desde una versión anterior a la 1.3.0**
 
@@ -52,7 +60,7 @@ export const current = VersionInfo.of({
 - Los administradores de un inquilino ya no pueden ver las cuentas, la disponibilidad ni el horario laboral de otros inquilinos
 - Mover una cuenta a otro inquilino elimina sus elementos compartidos con cuentas ajenas al nuevo inquilino. Los que queden de traslados anteriores debe eliminarlos su propietario
 - El correo saliente hacia dominios con una política MTA-STS obligatoria siempre verifica el certificado del servidor receptor
-- Los registros de traza detallados ya no contienen contraseñas, tokens ni cookies de sesión
+- Los registros de traza HTTP ocultan las credenciales de autorización y las cookies de las cabeceras de las solicitudes
 - Filtros Sieve y análisis de mensajes reforzados frente a entradas enormes o lentas
 
 **Correcciones**
@@ -67,6 +75,10 @@ export const current = VersionInfo.of({
 
 [Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
     de_DE: `Stalwart auf 1.3.1 und seine Webkonsole auf 2.3.1 aktualisiert.
+
+**Vor dem Update**
+
+- Passe reguläre Ausdrücke in Sieve-Filtern von Benutzern an, wenn sie Lookarounds, Rückreferenzen oder atomare Gruppen verwenden. Solche Muster können nach dem Update keine Treffer mehr liefern
 
 **Nach dem Update von einer Version vor 1.3.0**
 
@@ -83,7 +95,7 @@ export const current = VersionInfo.of({
 - Mandantenadministratoren sehen keine Konten, Frei/Belegt-Zeiten oder Arbeitszeiten anderer Mandanten mehr
 - Wird ein Konto in einen anderen Mandanten verschoben, werden seine Freigaben mit Konten außerhalb des neuen Mandanten entfernt. Freigaben aus früheren Verschiebungen muss ihr Eigentümer entfernen
 - Ausgehende E-Mails an Domains mit erzwungener MTA-STS-Richtlinie prüfen immer das Zertifikat des empfangenden Servers
-- Detaillierte Trace-Protokolle enthalten keine Passwörter, Tokens oder Sitzungscookies mehr
+- HTTP-Trace-Protokolle schwärzen Autorisierungsdaten und Cookies in Anfrage-Headern
 - Sieve-Filter und Nachrichtenverarbeitung sind gegen übergroße oder langsame Eingaben gehärtet
 
 **Fehlerbehebungen**
@@ -98,6 +110,10 @@ export const current = VersionInfo.of({
 
 [Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
     pl_PL: `Zaktualizowano Stalwart do wersji 1.3.1, a jego konsolę internetową do 2.3.1.
+
+**Przed aktualizacją**
+
+- Przepisz wyrażenia regularne w filtrach Sieve użytkowników, które korzystają z asercji sprawdzających wprzód lub wstecz, odwołań wstecznych albo grup atomowych. Te wzorce mogą przestać pasować po aktualizacji
 
 **Po aktualizacji z wersji starszej niż 1.3.0**
 
@@ -114,7 +130,7 @@ export const current = VersionInfo.of({
 - Administratorzy dzierżawy nie widzą już kont, dostępności ani godzin pracy innych dzierżaw
 - Przeniesienie konta do innej dzierżawy usuwa jego udostępnienia kontom spoza nowej dzierżawy. Udostępnienia pozostałe po wcześniejszych przeniesieniach musi usunąć ich właściciel
 - Poczta wychodząca do domen z wymuszoną polityką MTA-STS zawsze weryfikuje certyfikat serwera odbiorcy
-- Szczegółowe dzienniki śledzenia nie zawierają już haseł, tokenów ani ciasteczek sesji
+- Dzienniki śledzenia HTTP ukrywają dane autoryzacji i ciasteczka w nagłówkach żądań
 - Wzmocniono filtry Sieve i analizę wiadomości przed zbyt dużymi lub powolnymi danymi
 
 **Poprawki**
@@ -129,6 +145,10 @@ export const current = VersionInfo.of({
 
 [Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
     fr_FR: `Stalwart mis à jour vers 1.3.1 et sa console web vers 2.3.1.
+
+**Avant la mise à jour**
+
+- Réécrivez les expressions régulières des filtres Sieve des utilisateurs qui emploient des assertions avant ou arrière, des références arrière ou des groupes atomiques. Ces motifs risquent de ne plus trouver de correspondance après la mise à jour
 
 **Après une mise à jour depuis une version antérieure à 1.3.0**
 
@@ -145,7 +165,7 @@ export const current = VersionInfo.of({
 - Les administrateurs d'un locataire ne voient plus les comptes, disponibilités ni horaires de travail des autres locataires
 - Déplacer un compte vers un autre locataire supprime ses partages avec des comptes extérieurs au nouveau locataire. Les partages restant de déplacements antérieurs doivent être supprimés par leur propriétaire
 - Le courrier sortant vers les domaines dotés d'une politique MTA-STS imposée vérifie toujours le certificat du serveur destinataire
-- Les journaux de trace détaillés ne contiennent plus de mots de passe, jetons ni cookies de session
+- Les journaux de trace HTTP masquent les données d’authentification et les cookies dans les en-têtes des requêtes
 - Filtres Sieve et analyse des messages renforcés contre les entrées démesurées ou lentes
 
 **Corrections**
