@@ -1,15 +1,17 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import { updateRolePermissions } from '../maintenance'
 
 export const current = VersionInfo.of({
-  version: '1.3.0:0',
-  // Keep the pre-1.2.2 steps while an update can skip 1.2.2's release notes.
+  version: '1.3.1:0',
+  // Keep the pre-1.3.0 and pre-1.2.2 steps while an update can skip those versions' release notes.
   releaseNotes: {
-    en_US: `Updated Stalwart to 1.3.0 and its web console to 2.3.0.
+    en_US: `Updated Stalwart to 1.3.1 and its web console to 2.3.1.
 
-**After updating**
+**Before updating**
 
-- Reply links in calendar invitations sent before this update no longer work
+- Rewrite any regular expressions in user Sieve filters that use lookarounds, backreferences or atomic groups. These patterns can stop matching after the update
+
+**After updating from a version older than 1.3.0**
+
 - If you used a custom RSVP URL, set the **Public URL** in [Public Pages](https://stalw.art/docs/collaboration/public-pages/) to its base HTTPS address without the RSVP path. This is also the default base address for booking and poll links
 - If an OpenID Connect directory was marked as a trusted provider, add its issuer's host name or address to the Tenant Trusted Destinations system setting
 
@@ -18,32 +20,33 @@ export const current = VersionInfo.of({
 - If your outgoing relay used a username and password and the route no longer has authentication configured, re-enter the credentials in the route's Authentication setting
 - In the web console, run a spam filter maintenance task that updates the rules, so the QR code checks are scored
 
-**Features**
-
-- Booking pages: public scheduling pages for one-on-one, group, round-robin and resource bookings
-- Meeting polls with public voting pages that turn into a calendar event
-- Video meeting rooms for bookings and polls through Zoom, BigBlueButton, Jitsi and other providers
-- Default roles receive the permissions for the new features unless those permissions are explicitly disabled
-- A language picker on the sign-in page
-
 **Security**
 
-- A web page can no longer get its visitors banned through failed sign-in attempts
-- The web console can no longer be embedded in another site (clickjacking)
-- Shared mailbox, calendar and push notification access checks are tightened
+- Tenant administrators can no longer see the accounts, free/busy or working hours of other tenants
+- Moving an account to another tenant removes its shares with accounts outside the new tenant. Shares left over from earlier moves must be removed by their owner
+- Outgoing mail to domains with an enforced MTA-STS policy always verifies the receiving server's certificate
+- HTTP trace logs redact authorization credentials and cookies from request headers
+- Hardened Sieve filters and message parsing against oversized or slow inputs
 
 **Fixes**
 
-- Calendar descriptions, recurring event cancellations and Outlook, Apple Mail, Evolution and Nine calendar sync
-- DNSSEC validation no longer fails for mixed-case mail server names
-- IMAP clients no longer pick another account's Sent or Trash folder
+- Reply links in calendar invitations sent before 1.3.0 work again until they expire (90 days by default)
+- Replies from Apple Calendar update the organizer's event
+- Turning off a domain now stops it from receiving mail and its accounts from signing in
+- Cached-mode Outlook no longer misses new calendar events and tasks
+- Contact birthdays and dates keep their day
+- Calendars allow up to 100 attendees per event by default, up from 20
+- In the web console, Save no longer drops a value that is still being typed
 
-[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0)`,
-    es_ES: `Stalwart actualizado a 1.3.0 y su consola web a 2.3.0.
+[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
+    es_ES: `Stalwart actualizado a 1.3.1 y su consola web a 2.3.1.
 
-**Después de actualizar**
+**Antes de actualizar**
 
-- Los enlaces de respuesta de las invitaciones de calendario enviadas antes de esta actualización dejan de funcionar
+- Reescribe las expresiones regulares de los filtros Sieve de usuario que usen aserciones de búsqueda hacia delante o hacia atrás, referencias hacia atrás o grupos atómicos. Esos patrones pueden dejar de coincidir tras la actualización
+
+**Después de actualizar desde una versión anterior a la 1.3.0**
+
 - Si usabas una URL de respuesta personalizada, configura la **URL pública** en [Páginas públicas](https://stalw.art/docs/collaboration/public-pages/) con su dirección HTTPS base sin la ruta de respuesta. Esta también será la dirección base predeterminada de los enlaces de reserva y encuesta
 - Si un directorio OpenID Connect estaba marcado como proveedor de confianza, añade el nombre de host o la dirección de su emisor al ajuste del sistema Tenant Trusted Destinations
 
@@ -52,100 +55,103 @@ export const current = VersionInfo.of({
 - Si tu servidor de reenvío usaba un usuario y una contraseña y la ruta ya no tiene autenticación configurada, vuelve a introducir las credenciales en el ajuste de autenticación de la ruta
 - En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que se puntúen las comprobaciones de códigos QR
 
-**Novedades**
-
-- Páginas de reserva: páginas públicas de programación de citas individuales, grupales, rotativas y de recursos
-- Encuestas de reunión con páginas públicas de votación que se convierten en un evento de calendario
-- Salas de videollamada para reservas y encuestas mediante Zoom, BigBlueButton, Jitsi y otros proveedores
-- Los roles predeterminados reciben los permisos de las nuevas funciones, salvo los que se hayan desactivado explícitamente
-- Un selector de idioma en la página de inicio de sesión
-
 **Seguridad**
 
-- Una página web ya no puede hacer que se bloquee a sus visitantes mediante intentos fallidos de inicio de sesión
-- La consola web ya no puede incrustarse en otro sitio (clickjacking)
-- Se refuerzan las comprobaciones de acceso a buzones y calendarios compartidos y a las notificaciones push
+- Los administradores de un inquilino ya no pueden ver las cuentas, la disponibilidad ni el horario laboral de otros inquilinos
+- Mover una cuenta a otro inquilino elimina sus elementos compartidos con cuentas ajenas al nuevo inquilino. Los que queden de traslados anteriores debe eliminarlos su propietario
+- El correo saliente hacia dominios con una política MTA-STS obligatoria siempre verifica el certificado del servidor receptor
+- Los registros de traza HTTP ocultan las credenciales de autorización y las cookies de las cabeceras de las solicitudes
+- Filtros Sieve y análisis de mensajes reforzados frente a entradas enormes o lentas
 
 **Correcciones**
 
-- Descripciones de calendario, cancelaciones de eventos recurrentes y sincronización de calendarios en Outlook, Apple Mail, Evolution y Nine
-- La validación DNSSEC ya no falla con nombres de servidores de correo en mayúsculas y minúsculas
-- Los clientes IMAP ya no eligen la carpeta Enviados o Papelera de otra cuenta
+- Los enlaces de respuesta de las invitaciones de calendario enviadas antes de la 1.3.0 vuelven a funcionar hasta que caducan (90 días por defecto)
+- Las respuestas de Apple Calendar actualizan el evento del organizador
+- Desactivar un dominio ahora impide que reciba correo y que sus cuentas inicien sesión
+- Outlook en modo caché ya no pierde nuevos eventos y tareas del calendario
+- Los cumpleaños y fechas de los contactos conservan el día
+- Los calendarios admiten por defecto hasta 100 asistentes por evento, en lugar de 20
+- En la consola web, Guardar ya no descarta un valor que aún se está escribiendo
 
-[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0)`,
-    de_DE: `Stalwart auf 1.3.0 und seine Webkonsole auf 2.3.0 aktualisiert.
+[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
+    de_DE: `Stalwart auf 1.3.1 und seine Webkonsole auf 2.3.1 aktualisiert.
 
-**Nach dem Update**
+**Vor dem Update**
 
-- Antwortlinks in Kalendereinladungen, die vor diesem Update verschickt wurden, funktionieren nicht mehr
-- Falls du eine eigene Antwort-URL genutzt hast, setze die **Öffentliche URL** unter [Öffentliche Seiten](https://stalw.art/docs/collaboration/public-pages/) auf deren HTTPS-Basisadresse ohne den Antwortpfad. Sie dient auch als Standardbasis für Buchungs- und Umfragelinks
-- Wenn ein OpenID-Connect-Verzeichnis als vertrauenswürdiger Anbieter markiert war, trage den Hostnamen oder die Adresse seines Ausstellers in die Systemeinstellung Tenant Trusted Destinations ein
+- Passe reguläre Ausdrücke in Sieve-Filtern von Benutzern an, wenn sie Lookarounds, Rückreferenzen oder atomare Gruppen verwenden. Solche Muster können nach dem Update keine Treffer mehr liefern
 
-**Nach einem Update von einer Version vor 1.2.2**
+**Nach dem Update von einer Version vor 1.3.0**
 
-- Wenn dein ausgehendes Relay einen Benutzernamen und ein Passwort verwendete und in der Route keine Authentifizierung mehr eingestellt ist, gib die Zugangsdaten dort erneut ein
+- Falls du eine eigene Antwort-URL genutzt hast, setze die **Öffentliche URL** unter [Öffentliche Seiten](https://stalw.art/docs/collaboration/public-pages/) auf deren HTTPS-Basisadresse ohne den Antwortpfad. Sie dient auch als Standard-Basisadresse für Buchungs- und Umfragelinks
+- Falls ein OpenID-Connect-Verzeichnis als vertrauenswürdiger Anbieter markiert war, füge den Hostnamen oder die Adresse seines Ausstellers zur Systemeinstellung Tenant Trusted Destinations hinzu
+
+**Nach dem Update von einer Version vor 1.2.2**
+
+- Falls dein ausgehendes Relay Benutzername und Passwort verwendet hat und für die Route keine Authentifizierung mehr eingerichtet ist, gib die Zugangsdaten in der Authentifizierungseinstellung der Route erneut ein
 - Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit die QR-Code-Prüfungen bewertet werden
-
-**Funktionen**
-
-- Buchungsseiten: öffentliche Terminseiten für Einzel-, Gruppen-, Rotations- und Ressourcenbuchungen
-- Terminumfragen mit öffentlichen Abstimmungsseiten, die zu einem Kalendertermin werden
-- Videokonferenzräume für Buchungen und Umfragen über Zoom, BigBlueButton, Jitsi und weitere Anbieter
-- Standardrollen erhalten die Berechtigungen für die neuen Funktionen, sofern diese nicht ausdrücklich deaktiviert sind
-- Eine Sprachauswahl auf der Anmeldeseite
 
 **Sicherheit**
 
-- Eine Webseite kann ihre Besucher nicht mehr durch fehlgeschlagene Anmeldeversuche sperren lassen
-- Die Webkonsole kann nicht mehr in eine andere Website eingebettet werden (Clickjacking)
-- Strengere Zugriffsprüfungen für geteilte Postfächer, Kalender und Push-Benachrichtigungen
+- Mandantenadministratoren sehen keine Konten, Frei/Belegt-Zeiten oder Arbeitszeiten anderer Mandanten mehr
+- Wird ein Konto in einen anderen Mandanten verschoben, werden seine Freigaben mit Konten außerhalb des neuen Mandanten entfernt. Freigaben aus früheren Verschiebungen muss ihr Eigentümer entfernen
+- Ausgehende E-Mails an Domains mit erzwungener MTA-STS-Richtlinie prüfen immer das Zertifikat des empfangenden Servers
+- HTTP-Trace-Protokolle schwärzen Autorisierungsdaten und Cookies in Anfrage-Headern
+- Sieve-Filter und Nachrichtenverarbeitung sind gegen übergroße oder langsame Eingaben gehärtet
 
-**Korrekturen**
+**Fehlerbehebungen**
 
-- Kalenderbeschreibungen, Absagen wiederkehrender Termine und Kalendersynchronisierung in Outlook, Apple Mail, Evolution und Nine
-- Die DNSSEC-Validierung schlägt bei Mailservernamen mit Groß- und Kleinbuchstaben nicht mehr fehl
-- IMAP-Clients wählen nicht mehr den Gesendet- oder Papierkorb-Ordner eines anderen Kontos
+- Antwortlinks in Kalendereinladungen, die vor 1.3.0 verschickt wurden, funktionieren wieder bis zu ihrem Ablauf (standardmäßig 90 Tage)
+- Antworten aus Apple Kalender aktualisieren den Termin des Organisators
+- Eine deaktivierte Domain empfängt keine E-Mails mehr, und ihre Konten können sich nicht mehr anmelden
+- Outlook im Cache-Modus verpasst keine neuen Kalendertermine und Aufgaben mehr
+- Geburtstage und Daten von Kontakten behalten ihren Tag
+- Kalender erlauben standardmäßig bis zu 100 statt 20 Teilnehmer pro Termin
+- In der Webkonsole verwirft Speichern keinen Wert mehr, der gerade eingegeben wird
 
-[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0)`,
-    pl_PL: `Zaktualizowano Stalwart do 1.3.0, a jego konsolę internetową do 2.3.0.
+[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
+    pl_PL: `Zaktualizowano Stalwart do wersji 1.3.1, a jego konsolę internetową do 2.3.1.
 
-**Po aktualizacji**
+**Przed aktualizacją**
 
-- Linki odpowiedzi w zaproszeniach kalendarza wysłanych przed tą aktualizacją przestają działać
-- Jeśli używano niestandardowego adresu odpowiedzi, ustaw **Publiczny adres URL** w sekcji [Strony publiczne](https://stalw.art/docs/collaboration/public-pages/) na jego bazowy adres HTTPS bez ścieżki odpowiedzi. Będzie to też domyślny adres bazowy linków do rezerwacji i ankiet
+- Przepisz wyrażenia regularne w filtrach Sieve użytkowników, które korzystają z asercji sprawdzających wprzód lub wstecz, odwołań wstecznych albo grup atomowych. Te wzorce mogą przestać pasować po aktualizacji
+
+**Po aktualizacji z wersji starszej niż 1.3.0**
+
+- Jeśli używałeś własnego adresu URL odpowiedzi, ustaw **Publiczny URL** w [Stronach publicznych](https://stalw.art/docs/collaboration/public-pages/) na jego bazowy adres HTTPS bez ścieżki odpowiedzi. Jest to też domyślny adres bazowy linków do rezerwacji i ankiet
 - Jeśli katalog OpenID Connect był oznaczony jako zaufany dostawca, dodaj nazwę hosta lub adres jego wystawcy do ustawienia systemowego Tenant Trusted Destinations
 
 **Po aktualizacji z wersji starszej niż 1.2.2**
 
-- Jeśli przekaźnik poczty wychodzącej używał nazwy użytkownika i hasła, a trasa nie ma już skonfigurowanego uwierzytelniania, wprowadź te dane ponownie w ustawieniach uwierzytelniania trasy
-- W konsoli internetowej uruchom zadanie konserwacji filtra spamu aktualizujące reguły, aby kontrole kodów QR były punktowane
-
-**Nowości**
-
-- Strony rezerwacji: publiczne strony umawiania spotkań indywidualnych, grupowych, rotacyjnych i rezerwacji zasobów
-- Ankiety spotkań z publicznymi stronami głosowania, które zamieniają się w wydarzenie w kalendarzu
-- Pokoje wideokonferencji dla rezerwacji i ankiet przez Zoom, BigBlueButton, Jitsi i innych dostawców
-- Role domyślne otrzymują uprawnienia do nowych funkcji, z wyjątkiem uprawnień wyłączonych wprost
-- Wybór języka na stronie logowania
+- Jeśli przekaźnik poczty wychodzącej używał nazwy użytkownika i hasła, a trasa nie ma już skonfigurowanego uwierzytelniania, wprowadź ponownie dane logowania w ustawieniu uwierzytelniania trasy
+- W konsoli internetowej uruchom zadanie konserwacji filtra spamu, które aktualizuje reguły, aby kontrole kodów QR były punktowane
 
 **Bezpieczeństwo**
 
-- Strona internetowa nie może już doprowadzić do zablokowania swoich odwiedzających przez nieudane próby logowania
-- Konsoli internetowej nie można już osadzić w innej witrynie (clickjacking)
-- Zaostrzone kontrole dostępu do udostępnionych skrzynek, kalendarzy i powiadomień push
+- Administratorzy dzierżawy nie widzą już kont, dostępności ani godzin pracy innych dzierżaw
+- Przeniesienie konta do innej dzierżawy usuwa jego udostępnienia kontom spoza nowej dzierżawy. Udostępnienia pozostałe po wcześniejszych przeniesieniach musi usunąć ich właściciel
+- Poczta wychodząca do domen z wymuszoną polityką MTA-STS zawsze weryfikuje certyfikat serwera odbiorcy
+- Dzienniki śledzenia HTTP ukrywają dane autoryzacji i ciasteczka w nagłówkach żądań
+- Wzmocniono filtry Sieve i analizę wiadomości przed zbyt dużymi lub powolnymi danymi
 
 **Poprawki**
 
-- Opisy w kalendarzu, odwołania wydarzeń cyklicznych oraz synchronizacja kalendarzy w Outlooku, Apple Mail, Evolution i Nine
-- Walidacja DNSSEC nie kończy się już błędem dla nazw serwerów pocztowych pisanych wielkimi i małymi literami
-- Klienci IMAP nie wybierają już folderu Wysłane ani Kosz innego konta
+- Linki odpowiedzi w zaproszeniach kalendarza wysłanych przed 1.3.0 znów działają do czasu wygaśnięcia (domyślnie 90 dni)
+- Odpowiedzi z Kalendarza Apple aktualizują wydarzenie organizatora
+- Wyłączenie domeny blokuje teraz odbiór poczty i logowanie jej kont
+- Outlook w trybie buforowanym nie pomija już nowych wydarzeń i zadań
+- Urodziny i daty kontaktów zachowują dzień
+- Kalendarze domyślnie pozwalają na 100 uczestników wydarzenia zamiast 20
+- W konsoli internetowej przycisk Zapisz nie pomija już wartości, która jest jeszcze wpisywana
 
-[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0)`,
-    fr_FR: `Stalwart mis à jour vers 1.3.0 et sa console web vers 2.3.0.
+[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
+    fr_FR: `Stalwart mis à jour vers 1.3.1 et sa console web vers 2.3.1.
 
-**Après la mise à jour**
+**Avant la mise à jour**
 
-- Les liens de réponse des invitations de calendrier envoyées avant cette mise à jour ne fonctionnent plus
+- Réécrivez les expressions régulières des filtres Sieve des utilisateurs qui emploient des assertions avant ou arrière, des références arrière ou des groupes atomiques. Ces motifs risquent de ne plus trouver de correspondance après la mise à jour
+
+**Après une mise à jour depuis une version antérieure à 1.3.0**
+
 - Si vous utilisiez une URL de réponse personnalisée, réglez l’**URL publique** dans [Pages publiques](https://stalw.art/docs/collaboration/public-pages/) sur son adresse HTTPS de base sans le chemin de réponse. Elle sert aussi d’adresse de base par défaut pour les liens de réservation et de sondage
 - Si un annuaire OpenID Connect était marqué comme fournisseur de confiance, ajoutez le nom d'hôte ou l'adresse de son émetteur au réglage système Tenant Trusted Destinations
 
@@ -154,30 +160,28 @@ export const current = VersionInfo.of({
 - Si le relais sortant utilisait un nom d'utilisateur et un mot de passe et que sa route n'a plus d'authentification configurée, saisissez de nouveau ces identifiants dans le réglage d'authentification de la route
 - Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les vérifications des codes QR soient notées
 
-**Fonctionnalités**
-
-- Pages de réservation : pages publiques de prise de rendez-vous individuels, de groupe, en rotation et de ressources
-- Sondages de réunion avec des pages de vote publiques qui deviennent un événement de calendrier
-- Salles de visioconférence pour les réservations et les sondages via Zoom, BigBlueButton, Jitsi et d'autres fournisseurs
-- Les rôles par défaut reçoivent les permissions nécessaires aux nouvelles fonctions, sauf celles explicitement désactivées
-- Un sélecteur de langue sur la page de connexion
-
 **Sécurité**
 
-- Une page web ne peut plus faire bannir ses visiteurs par des échecs de connexion
-- La console web ne peut plus être intégrée dans un autre site (clickjacking)
-- Contrôles d'accès renforcés pour les boîtes aux lettres et calendriers partagés et les notifications push
+- Les administrateurs d'un locataire ne voient plus les comptes, disponibilités ni horaires de travail des autres locataires
+- Déplacer un compte vers un autre locataire supprime ses partages avec des comptes extérieurs au nouveau locataire. Les partages restant de déplacements antérieurs doivent être supprimés par leur propriétaire
+- Le courrier sortant vers les domaines dotés d'une politique MTA-STS imposée vérifie toujours le certificat du serveur destinataire
+- Les journaux de trace HTTP masquent les données d’authentification et les cookies dans les en-têtes des requêtes
+- Filtres Sieve et analyse des messages renforcés contre les entrées démesurées ou lentes
 
 **Corrections**
 
-- Descriptions de calendrier, annulations d'événements récurrents et synchronisation des calendriers dans Outlook, Apple Mail, Evolution et Nine
-- La validation DNSSEC n'échoue plus pour les noms de serveurs de messagerie en majuscules et minuscules
-- Les clients IMAP ne choisissent plus le dossier Envoyés ou Corbeille d'un autre compte
+- Les liens de réponse des invitations de calendrier envoyées avant 1.3.0 fonctionnent de nouveau jusqu'à leur expiration (90 jours par défaut)
+- Les réponses d'Apple Calendrier mettent à jour l'événement de l'organisateur
+- Désactiver un domaine l'empêche désormais de recevoir du courrier et ses comptes de se connecter
+- Outlook en mode mis en cache ne manque plus les nouveaux événements et tâches
+- Les anniversaires et dates des contacts conservent leur jour
+- Les calendriers acceptent par défaut jusqu'à 100 participants par événement, au lieu de 20
+- Dans la console web, Enregistrer ne perd plus une valeur en cours de saisie
 
-[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0)`,
+[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1)`,
   },
   migrations: {
-    up: async ({ effects }) => updateRolePermissions(effects),
+    up: async () => {},
     down: IMPOSSIBLE,
   },
 })
