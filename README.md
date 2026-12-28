@@ -84,7 +84,7 @@ All bindings share one host (`mail`). The two web listeners are proxied by Start
 
 | Interface id  | Type  | Container port | Published port | Protocol                                 | Purpose                                                                                                   |
 | ------------- | ----- | -------------- | -------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `jmap-dav`    | `api` | 8080           | 80 / 443       | HTTP, TLS terminated by StartOS          | JMAP at `/jmap/`, CalDAV/CardDAV/WebDAV at `/dav/`; also booking, polls, video links, RSVP, autoconfig, MTA-STS, `.well-known`, ACME HTTP-01 |
+| `jmap-dav`    | `api` | 8080           | 80 / 443       | HTTP, TLS terminated by StartOS          | JMAP at `/jmap/`, CalDAV/CardDAV/WebDAV at `/dav/`, calendar links at `/calfeed/`; also booking, polls, video links, RSVP, autoconfig, MTA-STS, `.well-known`, ACME HTTP-01 |
 | `admin`       | `ui`  | 8081           | 8081 / 8443    | HTTP, TLS terminated by StartOS          | Web console at `/admin/`                                                                                  |
 | `account`     | `ui`  | 8081           | 8081 / 8443    | same binding                             | Account manager at `/account/`                                                                            |
 | `smtp`        | `api` | 25             | 2525           | SMTP with STARTTLS, forwarded raw        | Inbound MX                                                                                                |
@@ -182,7 +182,7 @@ startos_managed_env_vars:
   - STALWART_RECOVERY_MODE # maintenance runs only
   - STALWART_RECOVERY_MODE_BIND # every run, the server included
   - STALWART_RECOVERY_MODE_PORT # maintenance runs only
-  - STALWART_UPDATE_ROLE_PERMISSIONS # role-permission migrations only
+  - STALWART_UPDATE_ROLE_PERMISSIONS # bootstrap's normal start and role-permission migrations
 dependencies: none
 interfaces:
   jmap-dav: { type: api, port: 8080 }
