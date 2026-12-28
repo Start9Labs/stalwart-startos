@@ -7,6 +7,10 @@ export const current = VersionInfo.of({
   releaseNotes: {
     en_US: `Updated Stalwart to 1.4.0.
 
+**Before updating**
+
+- Review any customized default roles. The update restores missing default permissions introduced after Stalwart 1.0, including ones you removed. Use **Disabled Permissions** for permissions the role must explicitly deny. See [Default roles on upgraded servers](https://stalw.art/docs/auth/authorization/permissions/#default-roles-on-upgraded-servers)
+
 **Before updating from a version older than 1.3.1**
 
 - Rewrite any regular expressions in user Sieve filters that use lookarounds, backreferences or atomic groups. These patterns can stop matching after the update
@@ -55,6 +59,10 @@ export const current = VersionInfo.of({
 
 [Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
     es_ES: `Stalwart actualizado a 1.4.0.
+
+**Antes de actualizar**
+
+- Revisa los roles predeterminados que hayas personalizado. La actualización restablece los permisos predeterminados que falten y que se introdujeron después de Stalwart 1.0, incluidos los que hayas quitado. Usa **Disabled Permissions** para los permisos que el rol deba denegar expresamente. Consulta [Roles predeterminados en servidores actualizados](https://stalw.art/docs/auth/authorization/permissions/#default-roles-on-upgraded-servers)
 
 **Antes de actualizar desde una versión anterior a la 1.3.1**
 
@@ -105,6 +113,10 @@ export const current = VersionInfo.of({
 [Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
     de_DE: `Stalwart auf 1.4.0 aktualisiert.
 
+**Vor dem Update**
+
+- Prüfe deine angepassten Standardrollen. Das Update stellt fehlende Standardberechtigungen wieder her, die nach Stalwart 1.0 eingeführt wurden. Das gilt auch für Berechtigungen, die du entfernt hast. Nutze **Disabled Permissions** für Berechtigungen, die die Rolle ausdrücklich verweigern soll. Siehe [Standardrollen auf aktualisierten Servern](https://stalw.art/docs/auth/authorization/permissions/#default-roles-on-upgraded-servers)
+
 **Vor dem Update von einer Version vor 1.3.1**
 
 - Passe reguläre Ausdrücke in Sieve-Filtern von Benutzern an, wenn sie Lookarounds, Rückreferenzen oder atomare Gruppen verwenden. Solche Muster können nach dem Update keine Treffer mehr liefern
@@ -154,6 +166,10 @@ export const current = VersionInfo.of({
 [Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
     pl_PL: `Zaktualizowano Stalwart do wersji 1.4.0.
 
+**Przed aktualizacją**
+
+- Sprawdź zmodyfikowane role domyślne. Aktualizacja przywraca brakujące uprawnienia domyślne wprowadzone po wersji 1.0 Stalwarta, również te usunięte celowo. Użyj **Disabled Permissions**, aby jawnie odmówić uprawnień w danej roli. Zobacz [Role domyślne na zaktualizowanych serwerach](https://stalw.art/docs/auth/authorization/permissions/#default-roles-on-upgraded-servers)
+
 **Przed aktualizacją z wersji starszej niż 1.3.1**
 
 - Przepisz wyrażenia regularne w filtrach Sieve użytkowników, które korzystają z asercji sprawdzających wprzód lub wstecz, odwołań wstecznych albo grup atomowych. Te wzorce mogą przestać pasować po aktualizacji
@@ -202,6 +218,10 @@ export const current = VersionInfo.of({
 
 [Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
     fr_FR: `Stalwart mis à jour vers 1.4.0.
+
+**Avant la mise à jour**
+
+- Vérifiez les rôles par défaut que vous avez personnalisés. La mise à jour rétablit les permissions par défaut manquantes introduites après Stalwart 1.0, y compris celles que vous avez retirées. Utilisez **Disabled Permissions** pour les permissions que le rôle doit refuser explicitement. Voir [Rôles par défaut sur les serveurs mis à jour](https://stalw.art/docs/auth/authorization/permissions/#default-roles-on-upgraded-servers)
 
 **Avant une mise à jour depuis une version antérieure à 1.3.1**
 
