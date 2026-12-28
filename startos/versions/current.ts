@@ -1,16 +1,25 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { updateRolePermissions } from '../maintenance'
 
 export const current = VersionInfo.of({
-  version: '1.3.2:0',
-  // Keep the pre-1.3.0 and pre-1.2.2 steps while an update can skip those versions' release notes.
+  version: '1.4.0:0',
+  // Keep the steps for older versions while an update can skip those versions' release notes.
   releaseNotes: {
-    en_US: `Updated Stalwart to 1.3.2.
+    en_US: `Updated Stalwart to 1.4.0.
 
 **Before updating from a version older than 1.3.1**
 
 - Rewrite any regular expressions in user Sieve filters that use lookarounds, backreferences or atomic groups. These patterns can stop matching after the update
 
 **After updating**
+
+- If you use MTA hooks or milters, check any that answer with a disconnect or shutdown: they now close the session at every stage
+- If a rule compares the local IP address with \`::\` or \`0.0.0.0\`, change it to the address clients connect to
+- Alerts on failed sign-ins may need a lower threshold, because requests without credentials are no longer counted
+- If you shared a calendar as "edit all, delete none" from Outlook, set deletion to "none" again; the other user could delete whole events
+- Contact time zones, organization names and phone numbers lost when a contact was changed by a JMAP app have to be entered again
+
+**After updating from a version older than 1.3.2**
 
 - In the web console, run a spam filter maintenance task that updates the rules, so links rewritten by services such as Microsoft Defender Safe Links are checked for phishing by their original destination
 - New Outlook for Mac shows blank subjects and previews for messages it had already cached until its cache is rebuilt
@@ -26,31 +35,40 @@ export const current = VersionInfo.of({
 
 **Features**
 
-- Attendees can propose a new time for a meeting, including from Outlook, EWS clients and ActiveSync devices
-- Outlook, EWS clients and ActiveSync devices can add, read and remove files on calendar items and tasks
-- Outlook for Mac can schedule sends and save and send replies and forwards
-- Users can list, wipe and remove their ActiveSync devices
+- Calendar links: users can publish a calendar as a read-only internet calendar at a secret address, under **Scheduling › Calendar Links** in the Account Manager
+- OpenPGP Web Key Directory, off by default, so others can find your users' public keys
+- Outlook for Windows gets an archive folder, and its Archive button uses it
 
 **Security**
 
-- App passwords and API keys created for another account are checked against that account's permissions
-- Dynamically registered clients that ask for full access must sign in through the browser
-- Hardened Sieve filters and the calendar and contact parsers against oversized or malformed input
+- Outgoing mail to servers verified with DANE can no longer be intercepted by a server presenting a copied certificate
+- Mail is no longer sent unencrypted when the recipient's domain requires TLS
+- Hidden guest lists, shared calendar rights and file locks are enforced more strictly
 
 **Fixes**
 
-- New Outlook for Mac syncs and receives new mail
-- A message to an unknown local recipient is delivered to the other recipients, and the sender gets a non-delivery report
-- Many fixes to meeting invitations, replies and recurring events across Outlook, ActiveSync, CalDAV and JMAP
+- Changing a contact no longer loses or mixes up its details
+- Guests' answers to meeting invitations are no longer lost, and all-day events no longer move
+- Sieve redirects of vacation replies, bounces and contact form messages work again
+- Moving and copying folders, calendars and address books over WebDAV no longer loses contents
+- Outlook's POP3 sign-in no longer risks getting your IP address blocked
 
-[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2)`,
-    es_ES: `Stalwart actualizado a 1.3.2.
+[Full release notes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
+    es_ES: `Stalwart actualizado a 1.4.0.
 
 **Antes de actualizar desde una versión anterior a la 1.3.1**
 
 - Reescribe las expresiones regulares de los filtros Sieve de usuario que usen aserciones de búsqueda hacia delante o hacia atrás, referencias hacia atrás o grupos atómicos. Esos patrones pueden dejar de coincidir tras la actualización
 
 **Después de actualizar**
+
+- Si usas hooks MTA o milters, revisa los que respondan con una desconexión o un cierre: ahora cierran la sesión en todas las etapas
+- Si una regla compara la dirección IP local con \`::\` o \`0.0.0.0\`, cámbiala por la dirección a la que se conectan los clientes
+- Las alertas de inicios de sesión fallidos pueden necesitar un umbral más bajo, porque ya no se cuentan las solicitudes sin credenciales
+- Si compartiste un calendario desde Outlook con permiso para editar todo y no eliminar nada, vuelve a poner la eliminación en "ninguno"; el otro usuario podía eliminar eventos completos
+- Las zonas horarias, los nombres de organización y los números de teléfono que se perdieron al modificar un contacto con una aplicación JMAP deben introducirse de nuevo
+
+**Después de actualizar desde una versión anterior a la 1.3.2**
 
 - En la consola web, ejecuta una tarea de mantenimiento del filtro de spam que actualice las reglas, para que los enlaces reescritos por servicios como Microsoft Defender Safe Links se comprueben contra phishing según su destino original
 - El nuevo Outlook para Mac muestra vacíos el asunto y la vista previa de los mensajes que ya tenía en caché hasta que se reconstruya su caché
@@ -66,31 +84,40 @@ export const current = VersionInfo.of({
 
 **Novedades**
 
-- Los asistentes pueden proponer una nueva hora para una reunión, también desde Outlook, clientes EWS y dispositivos ActiveSync
-- Outlook, los clientes EWS y los dispositivos ActiveSync pueden añadir, leer y quitar archivos en eventos y tareas
-- Outlook para Mac puede programar envíos y guardar y enviar respuestas y reenvíos
-- Los usuarios pueden listar, borrar remotamente y quitar sus dispositivos ActiveSync
+- Enlaces de calendario: los usuarios pueden publicar un calendario como calendario de Internet de solo lectura en una dirección secreta, en **Scheduling › Calendar Links** del gestor de cuentas
+- Web Key Directory de OpenPGP, desactivado de forma predeterminada, para que otros encuentren las claves públicas de tus usuarios
+- Outlook para Windows obtiene una carpeta de archivo, y su botón Archivar la usa
 
 **Seguridad**
 
-- Las contraseñas de aplicación y claves de API creadas para otra cuenta se comprueban con los permisos de esa cuenta
-- Los clientes registrados dinámicamente que piden acceso completo deben iniciar sesión desde el navegador
-- Filtros Sieve y analizadores de calendarios y contactos reforzados frente a entradas enormes o mal formadas
+- Un servidor que presente un certificado copiado ya no puede interceptar el correo saliente hacia servidores verificados con DANE
+- El correo ya no se envía sin cifrar cuando el dominio del destinatario exige TLS
+- Las listas de invitados ocultas, los permisos de calendarios compartidos y los bloqueos de archivos se aplican con más rigor
 
 **Correcciones**
 
-- El nuevo Outlook para Mac sincroniza y recibe el correo nuevo
-- Un mensaje a un destinatario local desconocido se entrega al resto de destinatarios y el remitente recibe un aviso de no entrega
-- Muchas correcciones en invitaciones, respuestas y eventos periódicos en Outlook, ActiveSync, CalDAV y JMAP
+- Modificar un contacto ya no pierde ni mezcla sus datos
+- Las respuestas de los invitados a reuniones ya no se pierden y los eventos de todo el día ya no se desplazan
+- Vuelven a funcionar las redirecciones Sieve de respuestas de vacaciones, rebotes y mensajes de formularios de contacto
+- Mover y copiar carpetas, calendarios y libretas de direcciones por WebDAV ya no pierde contenido
+- El inicio de sesión POP3 de Outlook ya no puede provocar el bloqueo de tu dirección IP
 
-[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2)`,
-    de_DE: `Stalwart auf 1.3.2 aktualisiert.
+[Notas completas de la versión](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
+    de_DE: `Stalwart auf 1.4.0 aktualisiert.
 
 **Vor dem Update von einer Version vor 1.3.1**
 
 - Passe reguläre Ausdrücke in Sieve-Filtern von Benutzern an, wenn sie Lookarounds, Rückreferenzen oder atomare Gruppen verwenden. Solche Muster können nach dem Update keine Treffer mehr liefern
 
 **Nach dem Update**
+
+- Falls du MTA-Hooks oder Milter nutzt, prüfe alle, die mit einem Verbindungsabbruch oder Shutdown antworten: Sie beenden die Sitzung jetzt in jeder Phase
+- Falls eine Regel die lokale IP-Adresse mit \`::\` oder \`0.0.0.0\` vergleicht, ändere sie auf die Adresse, mit der sich Clients verbinden
+- Warnungen zu fehlgeschlagenen Anmeldungen brauchen eventuell einen niedrigeren Schwellenwert, da Anfragen ohne Zugangsdaten nicht mehr gezählt werden
+- Falls du einen Kalender aus Outlook mit den Rechten "alles bearbeiten, nichts löschen" freigegeben hast, setze das Löschen erneut auf "keine"; der andere Benutzer konnte ganze Termine löschen
+- Zeitzonen, Organisationsnamen und Telefonnummern, die beim Ändern eines Kontakts mit einer JMAP-App verloren gingen, müssen neu eingegeben werden
+
+**Nach dem Update von einer Version vor 1.3.2**
 
 - Führe in der Webkonsole eine Wartungsaufgabe des Spamfilters aus, die die Regeln aktualisiert, damit von Diensten wie Microsoft Defender Safe Links umgeschriebene Links anhand ihres ursprünglichen Ziels auf Phishing geprüft werden
 - Das neue Outlook für Mac zeigt für bereits zwischengespeicherte Nachrichten Betreff und Vorschau leer an, bis sein Cache neu aufgebaut ist
@@ -106,31 +133,40 @@ export const current = VersionInfo.of({
 
 **Neue Funktionen**
 
-- Teilnehmer können eine neue Zeit für eine Besprechung vorschlagen, auch aus Outlook, EWS-Clients und ActiveSync-Geräten
-- Outlook, EWS-Clients und ActiveSync-Geräte können Dateien an Terminen und Aufgaben hinzufügen, lesen und entfernen
-- Outlook für Mac kann Sendungen planen sowie Antworten und Weiterleitungen speichern und senden
-- Benutzer können ihre ActiveSync-Geräte auflisten, fernlöschen und entfernen
+- Kalenderlinks: Benutzer können einen Kalender als schreibgeschützten Internetkalender unter einer geheimen Adresse veröffentlichen, unter **Scheduling › Calendar Links** in der Kontoverwaltung
+- OpenPGP Web Key Directory, standardmäßig aus, damit andere die öffentlichen Schlüssel deiner Benutzer finden
+- Outlook für Windows erhält einen Archivordner, den die Schaltfläche "Archivieren" nutzt
 
 **Sicherheit**
 
-- App-Passwörter und API-Schlüssel, die für ein anderes Konto erstellt werden, werden gegen die Berechtigungen dieses Kontos geprüft
-- Dynamisch registrierte Clients, die vollen Zugriff anfordern, müssen sich über den Browser anmelden
-- Sieve-Filter sowie Kalender- und Kontaktparser sind gegen übergroße oder fehlerhafte Eingaben gehärtet
+- Ausgehende E-Mails an mit DANE geprüfte Server können nicht mehr von einem Server mit kopiertem Zertifikat abgefangen werden
+- E-Mails werden nicht mehr unverschlüsselt gesendet, wenn die Domain des Empfängers TLS verlangt
+- Verborgene Gästelisten, Rechte an geteilten Kalendern und Dateisperren werden strenger durchgesetzt
 
 **Fehlerbehebungen**
 
-- Das neue Outlook für Mac synchronisiert und empfängt neue E-Mails
-- Eine Nachricht an einen unbekannten lokalen Empfänger wird den übrigen Empfängern zugestellt, und der Absender erhält einen Unzustellbarkeitsbericht
-- Viele Fehlerbehebungen bei Einladungen, Antworten und Serienterminen in Outlook, ActiveSync, CalDAV und JMAP
+- Beim Ändern eines Kontakts gehen keine Angaben mehr verloren oder durcheinander
+- Antworten von Gästen auf Besprechungseinladungen gehen nicht mehr verloren, und ganztägige Termine verschieben sich nicht mehr
+- Sieve-Weiterleitungen von Abwesenheitsantworten, Unzustellbarkeitsmeldungen und Kontaktformular-Nachrichten funktionieren wieder
+- Beim Verschieben und Kopieren von Ordnern, Kalendern und Adressbüchern über WebDAV gehen keine Inhalte mehr verloren
+- Die POP3-Anmeldung von Outlook kann nicht mehr zur Sperrung deiner IP-Adresse führen
 
-[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2)`,
-    pl_PL: `Zaktualizowano Stalwart do wersji 1.3.2.
+[Vollständige Versionshinweise](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
+    pl_PL: `Zaktualizowano Stalwart do wersji 1.4.0.
 
 **Przed aktualizacją z wersji starszej niż 1.3.1**
 
 - Przepisz wyrażenia regularne w filtrach Sieve użytkowników, które korzystają z asercji sprawdzających wprzód lub wstecz, odwołań wstecznych albo grup atomowych. Te wzorce mogą przestać pasować po aktualizacji
 
 **Po aktualizacji**
+
+- Jeśli używasz hooków MTA lub milterów, sprawdź te, które odpowiadają rozłączeniem lub zamknięciem: teraz kończą sesję na każdym etapie
+- Jeśli reguła porównuje lokalny adres IP z \`::\` lub \`0.0.0.0\`, zmień ją na adres, z którym łączą się klienci
+- Alerty o nieudanych logowaniach mogą wymagać niższego progu, ponieważ żądania bez danych logowania nie są już liczone
+- Jeśli udostępniono kalendarz z Outlooka z prawem edycji wszystkiego i bez prawa usuwania, ustaw usuwanie ponownie na "brak"; drugi użytkownik mógł usuwać całe wydarzenia
+- Strefy czasowe, nazwy organizacji i numery telefonów utracone przy zmianie kontaktu w aplikacji JMAP trzeba wprowadzić ponownie
+
+**Po aktualizacji z wersji starszej niż 1.3.2**
 
 - W konsoli internetowej uruchom zadanie konserwacji filtra spamu, które aktualizuje reguły, aby linki przepisane przez usługi takie jak Microsoft Defender Safe Links były sprawdzane pod kątem phishingu według ich pierwotnego celu
 - Nowy Outlook dla Maca pokazuje puste tematy i podglądy wiadomości, które miał już w pamięci podręcznej, dopóki jej nie odbuduje
@@ -146,31 +182,40 @@ export const current = VersionInfo.of({
 
 **Nowości**
 
-- Uczestnicy mogą zaproponować nowy termin spotkania, także z Outlooka, klientów EWS i urządzeń ActiveSync
-- Outlook, klienci EWS i urządzenia ActiveSync mogą dodawać, odczytywać i usuwać pliki w wydarzeniach i zadaniach
-- Outlook dla Maca może planować wysyłkę oraz zapisywać i wysyłać odpowiedzi i przekazania
-- Użytkownicy mogą wyświetlać, zdalnie czyścić i usuwać swoje urządzenia ActiveSync
+- Linki do kalendarzy: użytkownicy mogą opublikować kalendarz jako internetowy kalendarz tylko do odczytu pod tajnym adresem, w **Scheduling › Calendar Links** w menedżerze konta
+- Web Key Directory dla OpenPGP, domyślnie wyłączony, dzięki któremu inni mogą znaleźć klucze publiczne Twoich użytkowników
+- Outlook dla Windows otrzymuje folder archiwum, z którego korzysta przycisk Archiwizuj
 
 **Bezpieczeństwo**
 
-- Hasła aplikacji i klucze API tworzone dla innego konta są sprawdzane względem uprawnień tego konta
-- Dynamicznie rejestrowani klienci żądający pełnego dostępu muszą logować się przez przeglądarkę
-- Wzmocniono filtry Sieve oraz parsery kalendarzy i kontaktów przed zbyt dużymi lub błędnymi danymi
+- Serwer ze skopiowanym certyfikatem nie może już przechwycić poczty wychodzącej do serwerów sprawdzanych przez DANE
+- Poczta nie jest już wysyłana bez szyfrowania, gdy domena odbiorcy wymaga TLS
+- Ukryte listy gości, prawa do udostępnionych kalendarzy i blokady plików są ściślej egzekwowane
 
 **Poprawki**
 
-- Nowy Outlook dla Maca synchronizuje i odbiera nową pocztę
-- Wiadomość do nieznanego odbiorcy lokalnego trafia do pozostałych odbiorców, a nadawca otrzymuje raport o niedoręczeniu
-- Wiele poprawek zaproszeń, odpowiedzi i wydarzeń cyklicznych w Outlooku, ActiveSync, CalDAV i JMAP
+- Zmiana kontaktu nie powoduje już utraty ani pomieszania jego danych
+- Odpowiedzi gości na zaproszenia nie giną, a wydarzenia całodniowe się nie przesuwają
+- Przekierowania Sieve odpowiedzi urlopowych, zwrotów i wiadomości z formularzy kontaktowych znów działają
+- Przenoszenie i kopiowanie folderów, kalendarzy i książek adresowych przez WebDAV nie powoduje już utraty zawartości
+- Logowanie POP3 z Outlooka nie grozi już zablokowaniem Twojego adresu IP
 
-[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2)`,
-    fr_FR: `Stalwart mis à jour vers 1.3.2.
+[Pełne informacje o wydaniu](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
+    fr_FR: `Stalwart mis à jour vers 1.4.0.
 
 **Avant une mise à jour depuis une version antérieure à 1.3.1**
 
 - Réécrivez les expressions régulières des filtres Sieve des utilisateurs qui emploient des assertions avant ou arrière, des références arrière ou des groupes atomiques. Ces motifs risquent de ne plus trouver de correspondance après la mise à jour
 
 **Après la mise à jour**
+
+- Si vous utilisez des hooks MTA ou des milters, vérifiez ceux qui répondent par une déconnexion ou un arrêt : ils ferment désormais la session à chaque étape
+- Si une règle compare l’adresse IP locale à \`::\` ou \`0.0.0.0\`, remplacez-la par l’adresse à laquelle les clients se connectent
+- Les alertes sur les échecs de connexion peuvent nécessiter un seuil plus bas, car les requêtes sans identifiants ne sont plus comptées
+- Si vous avez partagé un calendrier depuis Outlook avec le droit de tout modifier sans rien supprimer, remettez la suppression sur « aucun » ; l’autre utilisateur pouvait supprimer des événements entiers
+- Les fuseaux horaires, noms d’organisation et numéros de téléphone perdus lors de la modification d’un contact par une application JMAP doivent être saisis de nouveau
+
+**Après une mise à jour depuis une version antérieure à 1.3.2**
 
 - Dans la console web, lancez une tâche de maintenance du filtre anti-spam qui met à jour les règles, afin que les liens réécrits par des services comme Microsoft Defender Safe Links soient vérifiés contre l’hameçonnage selon leur destination d’origine
 - Le nouvel Outlook pour Mac affiche vides l’objet et l’aperçu des messages qu’il avait déjà en cache jusqu’à la reconstruction de son cache
@@ -186,27 +231,28 @@ export const current = VersionInfo.of({
 
 **Nouveautés**
 
-- Les participants peuvent proposer un nouvel horaire pour une réunion, y compris depuis Outlook, les clients EWS et les appareils ActiveSync
-- Outlook, les clients EWS et les appareils ActiveSync peuvent ajouter, lire et supprimer des fichiers sur les événements et les tâches
-- Outlook pour Mac peut programmer des envois et enregistrer et envoyer des réponses et des transferts
-- Les utilisateurs peuvent lister, effacer à distance et supprimer leurs appareils ActiveSync
+- Liens de calendrier : les utilisateurs peuvent publier un calendrier Internet en lecture seule à une adresse secrète, sous **Scheduling › Calendar Links** dans le gestionnaire de compte
+- Web Key Directory OpenPGP, désactivé par défaut, pour que d’autres trouvent les clés publiques de vos utilisateurs
+- Outlook pour Windows obtient un dossier d’archives, utilisé par son bouton Archiver
 
 **Sécurité**
 
-- Les mots de passe d’application et clés d’API créés pour un autre compte sont vérifiés selon les autorisations de ce compte
-- Les clients enregistrés dynamiquement qui demandent un accès complet doivent se connecter via le navigateur
-- Filtres Sieve et analyseurs de calendriers et de contacts renforcés contre les entrées démesurées ou mal formées
+- Le courrier sortant vers des serveurs vérifiés par DANE ne peut plus être intercepté par un serveur présentant un certificat copié
+- Le courrier n’est plus envoyé en clair lorsque le domaine du destinataire exige TLS
+- Les listes d’invités masquées, les droits sur les calendriers partagés et les verrous de fichiers sont appliqués plus strictement
 
 **Corrections**
 
-- Le nouvel Outlook pour Mac synchronise et reçoit le nouveau courrier
-- Un message envoyé à un destinataire local inconnu est remis aux autres destinataires et l’expéditeur reçoit un avis de non-remise
-- Nombreuses corrections des invitations, réponses et événements récurrents dans Outlook, ActiveSync, CalDAV et JMAP
+- La modification d’un contact ne perd ni ne mélange plus ses informations
+- Les réponses des invités aux réunions ne sont plus perdues et les événements d’une journée entière ne se décalent plus
+- Les redirections Sieve des réponses d’absence, des avis de non-remise et des messages de formulaires de contact fonctionnent de nouveau
+- Le déplacement et la copie de dossiers, calendriers et carnets d’adresses via WebDAV ne perdent plus de contenu
+- La connexion POP3 d’Outlook ne risque plus de faire bloquer votre adresse IP
 
-[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2)`,
+[Notes de version complètes](https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0)`,
   },
   migrations: {
-    up: async () => {},
+    up: async ({ effects }) => updateRolePermissions(effects),
     down: IMPOSSIBLE,
   },
 })
